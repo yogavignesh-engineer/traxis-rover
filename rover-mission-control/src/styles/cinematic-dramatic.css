@@ -1,0 +1,796 @@
+/* ╔══════════════════════════════════════════════════════════════════════════╗
+   ║  CINEMATIC DRAMATIC LAYER — 2026 AWARD-WINNING VISUAL SYSTEM           ║
+   ║  Volumetric Lighting • Aurora Nebula • Film Grain • God Rays           ║
+   ║  Chromatic Aberration • Depth of Field • Cinematic Contrast            ║
+   ║  Dramatic Textures • Anamorphic Lens Flares • Living Atmosphere        ║
+   ╚══════════════════════════════════════════════════════════════════════════╝ */
+
+/* ═══════════════════════════════════════════════════
+   1. CINEMATIC ROOT — Dramatic Color Science Tokens
+   ═══════════════════════════════════════════════════ */
+:root {
+  /* Cinematic accent palette — 2026 trending dark-luxe */
+  --cin-neon-cyan: #00f0ff;
+  --cin-neon-lime: #d4ff00;
+  --cin-sunset-amber: #ff8a00;
+  --cin-deep-violet: #6a0dff;
+  --cin-blood-red: #ff0033;
+  --cin-ice-white: #e8f4ff;
+  
+  /* Film-grade depth layers */
+  --cin-void: #010208;
+  --cin-deep: #020410;
+  --cin-mid: #040818;
+  --cin-surface: #080e22;
+  
+  /* Cinematic timing beziers — slow dramatic reveals */
+  --cin-ease-dramatic: cubic-bezier(0.16, 1, 0.3, 1);
+  --cin-ease-breathe: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  --cin-ease-elastic: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ═══════════════════════════════════════════════════
+   2. VOLUMETRIC GOD RAYS — Dramatic light beams
+   ═══════════════════════════════════════════════════ */
+.god-rays {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+  opacity: 0.5;
+  mix-blend-mode: screen;
+}
+
+.god-rays::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  left: 5%;
+  width: 35%;
+  height: 180%;
+  background: linear-gradient(
+    195deg,
+    rgba(204, 255, 0, 0.04) 0%,
+    rgba(204, 255, 0, 0.015) 30%,
+    transparent 60%
+  );
+  transform-origin: top left;
+  animation: godRayLeft 20s var(--cin-ease-breathe) infinite alternate;
+  filter: blur(40px);
+}
+
+.god-rays::after {
+  content: '';
+  position: absolute;
+  top: -30%;
+  right: -5%;
+  width: 40%;
+  height: 160%;
+  background: linear-gradient(
+    -15deg,
+    rgba(0, 229, 255, 0.03) 0%,
+    rgba(0, 229, 255, 0.01) 40%,
+    transparent 70%
+  );
+  transform-origin: top right;
+  animation: godRayRight 25s var(--cin-ease-breathe) infinite alternate;
+  filter: blur(50px);
+}
+
+@keyframes godRayLeft {
+  0%   { transform: rotate(-2deg) scaleY(1);   opacity: 0.6; }
+  50%  { transform: rotate(1deg)  scaleY(1.1); opacity: 1;   }
+  100% { transform: rotate(-1deg) scaleY(0.95); opacity: 0.7; }
+}
+
+@keyframes godRayRight {
+  0%   { transform: rotate(2deg)  scaleX(1);   opacity: 0.4; }
+  50%  { transform: rotate(-1deg) scaleX(1.15); opacity: 0.8; }
+  100% { transform: rotate(1deg)  scaleX(0.9);  opacity: 0.5; }
+}
+
+/* ═══════════════════════════════════════════════════
+   3. AURORA NEBULA — Dramatic color-shifting atmosphere
+   ═══════════════════════════════════════════════════ */
+.aurora-nebula {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.aurora-nebula::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -20%;
+  width: 140%;
+  height: 120%;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 30%, rgba(204, 255, 0, 0.025) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 70% at 70% 20%, rgba(0, 229, 255, 0.02) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 60% at 50% 70%, rgba(106, 13, 255, 0.015) 0%, transparent 55%);
+  animation: auroraShift 40s var(--cin-ease-breathe) infinite alternate;
+  filter: blur(80px);
+}
+
+.aurora-nebula::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  right: -10%;
+  width: 80%;
+  height: 80%;
+  background:
+    radial-gradient(ellipse 70% 60% at 60% 50%, rgba(255, 0, 51, 0.012) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 50% at 30% 60%, rgba(204, 255, 0, 0.01) 0%, transparent 45%);
+  animation: auroraShiftSub 35s var(--cin-ease-breathe) infinite alternate-reverse;
+  filter: blur(60px);
+}
+
+@keyframes auroraShift {
+  0%   { transform: translate(0, 0) scale(1);      opacity: 0.6; }
+  33%  { transform: translate(3%, -2%) scale(1.05); opacity: 1;   }
+  66%  { transform: translate(-2%, 3%) scale(0.97); opacity: 0.8; }
+  100% { transform: translate(1%, -1%) scale(1.02); opacity: 0.9; }
+}
+
+@keyframes auroraShiftSub {
+  0%   { transform: translate(0, 0) rotate(0deg);   opacity: 0.4; }
+  50%  { transform: translate(-3%, 2%) rotate(1deg); opacity: 0.7; }
+  100% { transform: translate(2%, -2%) rotate(-1deg); opacity: 0.5; }
+}
+
+/* ═══════════════════════════════════════════════════
+   4. FILM GRAIN — Photorealistic noise texture
+   ═══════════════════════════════════════════════════ */
+.film-grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  animation: grainShift 0.5s steps(4) infinite;
+}
+
+@keyframes grainShift {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-5%, -5%); }
+  50%  { transform: translate(5%, -10%); }
+  75%  { transform: translate(-10%, 5%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ═══════════════════════════════════════════════════
+   5. ANAMORPHIC LENS FLARE — Cinematic horizontal streak
+   ═══════════════════════════════════════════════════ */
+.anamorphic-flare {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.anamorphic-flare::before {
+  content: '';
+  position: absolute;
+  top: 48%;
+  left: -20%;
+  width: 140%;
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(204, 255, 0, 0.0) 10%,
+    rgba(204, 255, 0, 0.06) 30%,
+    rgba(212, 255, 0, 0.12) 48%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(212, 255, 0, 0.12) 52%,
+    rgba(204, 255, 0, 0.06) 70%,
+    rgba(204, 255, 0, 0.0) 90%,
+    transparent 100%
+  );
+  filter: blur(1px);
+  animation: flareStreak 18s ease-in-out infinite;
+  opacity: 0;
+}
+
+.anamorphic-flare::after {
+  content: '';
+  position: absolute;
+  top: 48%;
+  left: -20%;
+  width: 140%;
+  height: 30px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(204, 255, 0, 0.0) 20%,
+    rgba(204, 255, 0, 0.015) 45%,
+    rgba(204, 255, 0, 0.025) 50%,
+    rgba(204, 255, 0, 0.015) 55%,
+    rgba(204, 255, 0, 0.0) 80%,
+    transparent 100%
+  );
+  filter: blur(15px);
+  animation: flareStreak 18s ease-in-out infinite;
+  opacity: 0;
+  transform: translateY(-14px);
+}
+
+@keyframes flareStreak {
+  0%, 70%, 100% { opacity: 0; transform: translateX(0); }
+  75%  { opacity: 0; }
+  80%  { opacity: 1;   transform: translateX(3%); }
+  85%  { opacity: 0.6; transform: translateX(-2%); }
+  90%  { opacity: 0; }
+}
+
+/* ═══════════════════════════════════════════════════
+   6. CHROMATIC ABERRATION — Subtle RGB split on edges
+   ═══════════════════════════════════════════════════ */
+.chromatic-aberration {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9997;
+  opacity: 0;
+  animation: chromaticPulse 20s ease-in-out infinite;
+}
+
+.chromatic-aberration::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow:
+    inset 2px 0 20px rgba(255, 0, 60, 0.03),
+    inset -2px 0 20px rgba(0, 180, 255, 0.03);
+}
+
+@keyframes chromaticPulse {
+  0%, 85%, 100% { opacity: 0; }
+  88% { opacity: 1; }
+  90% { opacity: 0.4; }
+  92% { opacity: 0.8; }
+  94% { opacity: 0; }
+}
+
+/* ═══════════════════════════════════════════════════
+   7. CINEMATIC VIGNETTE V2 — Multi-layer depth vignette
+   ═══════════════════════════════════════════════════ */
+.cin-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.cin-vignette::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 80% 75% at 50% 50%,
+    transparent 0%,
+    rgba(1, 2, 8, 0.05) 55%,
+    rgba(1, 2, 8, 0.2) 80%,
+    rgba(1, 2, 8, 0.4) 100%
+  );
+}
+
+/* Top letterbox — cinematic widescreen feel */
+.cin-vignette::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(1, 2, 8, 0.25) 0%, transparent 6%),
+    linear-gradient(0deg, rgba(1, 2, 8, 0.2) 0%, transparent 5%);
+}
+
+/* ═══════════════════════════════════════════════════
+   8. DRAMATIC NOISE TEXTURE — Adds tactile surface feel
+   ═══════════════════════════════════════════════════ */
+.noise-texture {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  background-size: 512px 512px;
+  mix-blend-mode: soft-light;
+}
+
+/* ═══════════════════════════════════════════════════
+   9. VOLUMETRIC SPOTLIGHT — Dramatic top-down light cone
+   ═══════════════════════════════════════════════════ */
+.volumetric-spotlight {
+  position: fixed;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50%;
+  height: 70%;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse 100% 100% at 50% 0%,
+    rgba(204, 255, 0, 0.025) 0%,
+    rgba(204, 255, 0, 0.008) 40%,
+    transparent 70%
+  );
+  filter: blur(30px);
+  animation: spotlightBreathe 12s var(--cin-ease-breathe) infinite;
+}
+
+@keyframes spotlightBreathe {
+  0%, 100% { opacity: 0.6; transform: translateX(-50%) scaleX(1); }
+  50%      { opacity: 1;   transform: translateX(-50%) scaleX(1.1); }
+}
+
+/* ═══════════════════════════════════════════════════
+   10. CINEMATIC LIGHT LEAK — Film-grade accidental light
+   ═══════════════════════════════════════════════════ */
+.light-leak {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+  mix-blend-mode: screen;
+}
+
+.light-leak::before {
+  content: '';
+  position: absolute;
+  top: 10%;
+  right: -10%;
+  width: 50%;
+  height: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 138, 0, 0.04) 0%,
+    rgba(255, 138, 0, 0.015) 40%,
+    transparent 70%
+  );
+  filter: blur(60px);
+  animation: lightLeakDrift 30s ease-in-out infinite alternate;
+}
+
+.light-leak::after {
+  content: '';
+  position: absolute;
+  bottom: 5%;
+  left: -10%;
+  width: 40%;
+  height: 40%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(106, 13, 255, 0.025) 0%,
+    rgba(106, 13, 255, 0.008) 50%,
+    transparent 70%
+  );
+  filter: blur(50px);
+  animation: lightLeakDrift 25s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes lightLeakDrift {
+  0%   { transform: translate(0, 0) scale(1);   opacity: 0.5; }
+  50%  { transform: translate(5%, -3%) scale(1.1); opacity: 1; }
+  100% { transform: translate(-3%, 2%) scale(0.95); opacity: 0.6; }
+}
+
+/* ═══════════════════════════════════════════════════
+   11. DRAMATIC PANEL LIGHTING — Interior panel illumination
+   ═══════════════════════════════════════════════════ */
+.cin-panel-lighting {
+  position: relative;
+}
+
+/* Dramatic top-edge specular highlight */
+.cin-panel-lighting::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 5%;
+  right: 5%;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(204, 255, 0, 0.15) 15%,
+    rgba(204, 255, 0, 0.5) 30%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(204, 255, 0, 0.5) 70%,
+    rgba(204, 255, 0, 0.15) 85%,
+    transparent 100%
+  );
+  z-index: 5;
+}
+
+/* Interior volumetric glow from top */
+.cin-panel-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.cin-panel-glow::after {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: 10%;
+  right: 10%;
+  height: 60px;
+  background: radial-gradient(
+    ellipse 100% 100% at 50% 0%,
+    rgba(204, 255, 0, 0.06) 0%,
+    transparent 80%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ═══════════════════════════════════════════════════
+   12. CINEMATIC DEPTH SHADOW — Extreme panel depth
+   ═══════════════════════════════════════════════════ */
+.cin-depth-shadow {
+  box-shadow:
+    0 0 0 1px rgba(204, 255, 0, 0.08),
+    0 2px 6px rgba(0, 0, 0, 0.3),
+    0 6px 16px rgba(0, 0, 0, 0.2),
+    0 12px 32px rgba(0, 0, 0, 0.12),
+    0 0 40px rgba(204, 255, 0, 0.02),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* ═══════════════════════════════════════════════════
+   13. DRAMATIC BACKDROP CONTRAST — Deep black enhancement
+   ═══════════════════════════════════════════════════ */
+.cin-contrast-boost {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 45%, rgba(8, 14, 34, 0.2), transparent 70%),
+    linear-gradient(180deg, var(--cin-void) 0%, var(--cin-deep) 30%, var(--cin-void) 100%);
+}
+
+/* ═══════════════════════════════════════════════════
+   14. DRAMATIC BORDER GLOW — Living reactive edges
+   ═══════════════════════════════════════════════════ */
+.cin-border-glow {
+  border: 1px solid rgba(204, 255, 0, 0.06);
+  transition: border-color 1s ease, box-shadow 1s ease;
+}
+
+.cin-border-glow:hover {
+  border-color: rgba(204, 255, 0, 0.2);
+  box-shadow:
+    0 0 20px rgba(204, 255, 0, 0.06),
+    0 0 40px rgba(204, 255, 0, 0.02),
+    inset 0 0 20px rgba(204, 255, 0, 0.02);
+}
+
+/* ═══════════════════════════════════════════════════
+   15. DRAMATIC HEADER BAR — Cinematic light bar accent
+   ═══════════════════════════════════════════════════ */
+.cin-header-lightbar {
+  position: relative;
+  overflow: hidden;
+}
+
+.cin-header-lightbar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 30%;
+  height: 100%;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(204, 255, 0, 0.04),
+    rgba(204, 255, 0, 0.08),
+    rgba(204, 255, 0, 0.04),
+    transparent
+  );
+  animation: headerLightSweep 8s var(--cin-ease-dramatic) infinite;
+  will-change: transform;
+}
+
+/* GPU Accelerated — translateX replaces left */
+@keyframes headerLightSweep {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(430%); }
+}
+
+/* ═══════════════════════════════════════════════════
+   16. DRAMATIC TEXT TREATMENTS — Cinematic typography
+   ═══════════════════════════════════════════════════ */
+.cin-text-hero {
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow:
+    0 0 20px rgba(204, 255, 0, 0.3),
+    0 0 60px rgba(204, 255, 0, 0.1),
+    0 2px 4px rgba(0, 0, 0, 0.8);
+  letter-spacing: 0.5em;
+  font-weight: 900;
+}
+
+.cin-text-mono {
+  font-family: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+/* Dramatic label text with subtle glow */
+.cin-text-label {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(204, 255, 0, 0.5);
+  text-shadow: 0 0 15px rgba(204, 255, 0, 0.15);
+}
+
+/* ═══════════════════════════════════════════════════
+   17. DRAMATIC BUTTON GLOW PULSE — E-STOP breathing
+   ═══════════════════════════════════════════════════ */
+.cin-btn-danger-pulse {
+  animation: dangerBreathePulse 2s var(--cin-ease-breathe) infinite;
+}
+
+@keyframes dangerBreathePulse {
+  0%, 100% {
+    box-shadow:
+      0 0 15px rgba(255, 0, 51, 0.15),
+      0 0 30px rgba(255, 0, 51, 0.05),
+      inset 0 0 15px rgba(255, 0, 51, 0.05);
+  }
+  50% {
+    box-shadow:
+      0 0 25px rgba(255, 0, 51, 0.3),
+      0 0 50px rgba(255, 0, 51, 0.1),
+      0 0 80px rgba(255, 0, 51, 0.04),
+      inset 0 0 20px rgba(255, 0, 51, 0.08);
+  }
+}
+
+/* ═══════════════════════════════════════════════════
+   18. DRAMATIC MAP ATMOSPHERE — Deep tactical ambience
+   ═══════════════════════════════════════════════════ */
+.cin-map-atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 399;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 50%, transparent 0%, rgba(1, 2, 8, 0.1) 100%),
+    linear-gradient(180deg, rgba(1, 2, 8, 0.08) 0%, transparent 15%, transparent 85%, rgba(1, 2, 8, 0.08) 100%);
+}
+
+/* ═══════════════════════════════════════════════════
+   19. DRAMATIC TRANSITION KEYFRAMES
+   ═══════════════════════════════════════════════════ */
+@keyframes cinFadeUp {
+  from { opacity: 0; transform: translateY(20px) scale(0.98); filter: blur(4px); }
+  to   { opacity: 1; transform: translateY(0) scale(1);       filter: blur(0); }
+}
+
+@keyframes cinFadeIn {
+  from { opacity: 0; filter: blur(6px); }
+  to   { opacity: 1; filter: blur(0); }
+}
+
+@keyframes cinSlideLeft {
+  from { opacity: 0; transform: translateX(-30px); filter: blur(4px); }
+  to   { opacity: 1; transform: translateX(0);     filter: blur(0); }
+}
+
+@keyframes cinSlideRight {
+  from { opacity: 0; transform: translateX(30px); filter: blur(4px); }
+  to   { opacity: 1; transform: translateX(0);    filter: blur(0); }
+}
+
+.cin-anim-fade-up    { animation: cinFadeUp    1.2s var(--cin-ease-dramatic) both; }
+.cin-anim-fade-in    { animation: cinFadeIn    1s   var(--cin-ease-dramatic) both; }
+.cin-anim-slide-left { animation: cinSlideLeft 1s   var(--cin-ease-dramatic) both; }
+.cin-anim-slide-right{ animation: cinSlideRight 1s  var(--cin-ease-dramatic) both; }
+
+/* Staggered reveal delays */
+.cin-delay-1 { animation-delay: 0.1s; }
+.cin-delay-2 { animation-delay: 0.25s; }
+.cin-delay-3 { animation-delay: 0.4s; }
+.cin-delay-4 { animation-delay: 0.6s; }
+.cin-delay-5 { animation-delay: 0.8s; }
+
+/* ═══════════════════════════════════════════════════
+   20. DRAMATIC METRIC ACCENT — Living value emphasis
+   ═══════════════════════════════════════════════════ */
+.cin-metric-accent {
+  position: relative;
+}
+
+.cin-metric-accent::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg,
+    currentColor,
+    transparent
+  );
+  opacity: 0.2;
+}
+
+/* ═══════════════════════════════════════════════════
+   21. DRAMATIC ULTRA-BAR V2 — Cinematic progress with glow
+   ═══════════════════════════════════════════════════ */
+.cin-bar {
+  position: relative;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 2px;
+  overflow: visible;
+}
+
+.cin-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  position: relative;
+  transition: width 0.8s var(--cin-ease-dramatic);
+}
+
+/* Glowing tip on the fill end */
+.cin-bar-fill::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: inherit;
+  transform: translateY(-50%);
+  filter: blur(4px);
+  opacity: 0.7;
+}
+
+/* ═══════════════════════════════════════════════════
+   22. DRAMATIC BOTTOM BAR — Cinematic status strip
+   ═══════════════════════════════════════════════════ */
+.cin-bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    rgba(1, 2, 8, 0.15) 60%,
+    rgba(1, 2, 8, 0.3) 100%
+  );
+  padding: 0 0 2px 0;
+}
+
+.cin-bottom-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(204, 255, 0, 0.12),
+    rgba(204, 255, 0, 0.06),
+    rgba(0, 229, 255, 0.08),
+    transparent
+  );
+}
+
+/* ═══════════════════════════════════════════════════
+   23. DRAMATIC LEFT/RIGHT EDGE LINES — Side frame accents
+   ═══════════════════════════════════════════════════ */
+.cin-edge-left {
+  position: fixed;
+  top: 15%;
+  bottom: 15%;
+  left: 0;
+  width: 1px;
+  pointer-events: none;
+  z-index: 50;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    rgba(204, 255, 0, 0.1) 30%,
+    rgba(204, 255, 0, 0.15) 50%,
+    rgba(204, 255, 0, 0.1) 70%,
+    transparent 100%
+  );
+}
+
+.cin-edge-right {
+  position: fixed;
+  top: 15%;
+  bottom: 15%;
+  right: 0;
+  width: 1px;
+  pointer-events: none;
+  z-index: 50;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    rgba(0, 229, 255, 0.06) 30%,
+    rgba(0, 229, 255, 0.1) 50%,
+    rgba(0, 229, 255, 0.06) 70%,
+    transparent 100%
+  );
+}
+
+/* ═══════════════════════════════════════════════════
+   24. DRAMATIC PANEL HOVER REVEAL — Depth on interaction
+   ═══════════════════════════════════════════════════ */
+.ultra-panel.cin-interactive {
+  transition:
+    transform 0.5s var(--cin-ease-dramatic),
+    box-shadow 0.5s var(--cin-ease-dramatic),
+    border-color 0.5s ease;
+}
+
+.ultra-panel.cin-interactive:hover {
+  transform: translateY(-1px);
+  border-color: rgba(204, 255, 0, 0.15);
+  box-shadow:
+    0 0 0 1px rgba(204, 255, 0, 0.1),
+    0 12px 48px rgba(0, 0, 0, 0.7),
+    0 0 80px rgba(204, 255, 0, 0.04),
+    0 2px 0 rgba(255, 255, 255, 0.03) inset;
+}
+
+/* ═══════════════════════════════════════════════════
+   25. DRAMATIC CORNER BRACKETS V3 — Extended animate
+   ═══════════════════════════════════════════════════ */
+.corner-bracket::before,
+.corner-bracket::after {
+  transition: opacity 0.8s ease, width 0.6s var(--cin-ease-dramatic), height 0.6s var(--cin-ease-dramatic);
+}
+
+/* On parent hover, extend brackets */
+.fixed:hover .corner-bracket::before { width: 120%; opacity: 0.4; }
+.fixed:hover .corner-bracket::after  { height: 120%; opacity: 0.4; }
+
+/* ═══════════════════════════════════════════════════
+   26. DRAMATIC LOADING FLASH — Entry reveal
+   ═══════════════════════════════════════════════════ */
+.cin-reveal-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  pointer-events: none;
+  background: white;
+  animation: revealFlash 0.6s cubic-bezier(0, 0, 0.2, 1) forwards;
+}
+
+@keyframes revealFlash {
+  0%   { opacity: 0.8; }
+  100% { opacity: 0; }
+}
+
+/* ═══════════════════════════════════════════════════
+   27. DRAMATIC BREATHING BG — Subtle luminance shift
+   ═══════════════════════════════════════════════════ */
+.cin-breathing-bg {
+  animation: bgLuminanceShift 15s var(--cin-ease-breathe) infinite;
+}
+
+@keyframes bgLuminanceShift {
+  0%, 100% { filter: brightness(1); }
+  50%      { filter: brightness(1.04); }
+}

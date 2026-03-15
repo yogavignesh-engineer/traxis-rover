@@ -1,0 +1,352 @@
+/* ============================================
+   🚀 LANDING PAGE — AWARD-WINNING STYLES
+   Inspired by jeskojets.com — cinematic, premium
+   ============================================ */
+
+/* ---- Navbar (fixed, glassmorphism on scroll) ---- */
+.landing-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 0 clamp(16px, 4vw, 64px);
+    transition: background 0.4s ease, backdrop-filter 0.4s ease, border-bottom 0.4s ease;
+}
+
+.landing-navbar__inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Brand */
+.landing-navbar__brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.landing-navbar__logo {
+    width: 28px;
+    height: 28px;
+    border: 1px solid rgba(0, 240, 255, 0.25);
+    transform: rotate(45deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.3s ease;
+}
+
+.landing-navbar__brand:hover .landing-navbar__logo {
+    border-color: rgba(0, 240, 255, 0.6);
+}
+
+.landing-navbar__logo-diamond {
+    width: 6px;
+    height: 6px;
+    background: #00f0ff;
+    border-radius: 1px;
+    box-shadow: 0 0 10px #00f0ff, 0 0 20px rgba(0, 240, 255, 0.3);
+}
+
+.landing-navbar__brand-text {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    color: rgba(255, 255, 255, 0.85);
+    text-transform: uppercase;
+}
+
+/* Nav links */
+.landing-navbar__links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.landing-navbar__link {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: rgba(255, 255, 255, 0.3);
+    text-decoration: none;
+    text-transform: uppercase;
+    position: relative;
+    padding: 4px 0;
+    transition: color 0.3s ease;
+}
+
+.landing-navbar__link:hover {
+    color: rgba(0, 240, 255, 0.8);
+}
+
+.landing-navbar__link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: #00f0ff;
+    transition: width 0.3s ease;
+}
+
+.landing-navbar__link:hover::after {
+    width: 100%;
+}
+
+/* Dashboard CTA button */
+.landing-navbar__cta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #050505;
+    background: linear-gradient(135deg, #00f0ff, #00d4ff);
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+}
+
+.landing-navbar__cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.4), 0 0 60px rgba(0, 240, 255, 0.1);
+    letter-spacing: 0.25em;
+}
+
+.landing-navbar__cta:active {
+    transform: translateY(0) scale(0.97);
+}
+
+/* Hide nav links on mobile */
+@media (max-width: 640px) {
+    .landing-navbar__links {
+        display: none;
+    }
+
+    .landing-navbar__brand-text {
+        font-size: 11px;
+        letter-spacing: 0.1em;
+    }
+
+    .landing-navbar__cta {
+        padding: 8px 16px;
+        font-size: 10px;
+    }
+}
+
+/* ---- Boot loader ---- */
+.landing-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #050505;
+}
+
+.landing-loader__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(0, 240, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.02) 1px, transparent 1px);
+    background-size: 80px 80px;
+    opacity: 0.4;
+}
+
+.landing-loader__bar-track {
+    width: 280px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+}
+
+.landing-loader__bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00f0ff 0%, #ff4d00 100%);
+    border-radius: 4px;
+    transition: width 0.15s ease-out;
+    box-shadow: 0 0 16px rgba(0, 240, 255, 0.5);
+}
+
+/* ---- Grid pattern background ---- */
+.grid-pattern {
+    background-image:
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+}
+
+/* ---- Corner brackets decoration ---- */
+.corner-brackets {
+    position: absolute;
+    inset: 32px;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0.1;
+}
+
+.corner-brackets::before,
+.corner-brackets::after {
+    content: '';
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    border-color: #00f0ff;
+    border-style: solid;
+}
+
+.corner-brackets::before {
+    top: 0;
+    left: 0;
+    border-width: 1px 0 0 1px;
+}
+
+.corner-brackets::after {
+    bottom: 0;
+    right: 0;
+    border-width: 0 1px 1px 0;
+}
+
+/* ---- Globe footer ---- */
+.globe-footer {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #050505;
+    overflow: hidden;
+}
+
+.globe-footer canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.35;
+}
+
+/* ---- CTA Button — premium, minimal ---- */
+.cta-launch {
+    position: relative;
+    z-index: 10;
+    padding: 20px 56px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #050505;
+    background: linear-gradient(135deg, #00f0ff 0%, #00d4ff 50%, #00f0ff 100%);
+    background-size: 200% 200%;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow:
+        0 0 40px rgba(0, 240, 255, 0.3),
+        0 0 80px rgba(0, 240, 255, 0.1);
+    animation: cta-glow 4s ease-in-out infinite;
+}
+
+.cta-launch:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 0 60px rgba(0, 240, 255, 0.5),
+        0 0 120px rgba(0, 240, 255, 0.2);
+    background-position: 100% 0;
+    letter-spacing: 0.35em;
+}
+
+.cta-launch:active {
+    transform: translateY(0) scale(0.98);
+}
+
+@keyframes cta-glow {
+
+    0%,
+    100% {
+        box-shadow:
+            0 0 40px rgba(0, 240, 255, 0.3),
+            0 0 80px rgba(0, 240, 255, 0.1);
+    }
+
+    50% {
+        box-shadow:
+            0 0 50px rgba(0, 240, 255, 0.5),
+            0 0 100px rgba(0, 240, 255, 0.2);
+    }
+}
+
+/* ---- Exit transition ---- */
+.landing-exit {
+    animation: landing-exit-anim 0.8s ease-in forwards;
+}
+
+@keyframes landing-exit-anim {
+    0% {
+        opacity: 1;
+        filter: brightness(1);
+    }
+
+    40% {
+        opacity: 1;
+        filter: brightness(2.5);
+    }
+
+    100% {
+        opacity: 0;
+        filter: brightness(3);
+    }
+}
+
+/* ---- Scroll hint bounce ---- */
+@keyframes scroll-hint-bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+        opacity: 0.4;
+    }
+
+    50% {
+        transform: translateY(10px);
+        opacity: 0.8;
+    }
+}
+
+.scroll-hint {
+    animation: scroll-hint-bounce 2.5s ease-in-out infinite;
+}
+
+/* ---- Smooth scroll for the whole page ---- */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ---- Selection color ---- */
+::selection {
+    background: rgba(0, 240, 255, 0.25);
+    color: #ffffff;
+}

@@ -1,0 +1,202 @@
+🤖 *TRAXIS v49.0 — COMPLETE WIRING DIAGRAM*
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ *POWER CHAIN*
+12V Li-ion Battery → Buck Converter → 5V (ESP32 + Sensors)
+12V Li-ion Battery → L298N VS pin (Motor Power)
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+🧠 *ESP32 PIN ASSIGNMENTS*
+
+🔴 *MOTOR DRIVER (L298N)*
+GPIO 26 → IN1
+GPIO 27 → IN2
+GPIO 14 → IN3
+GPIO 12 → IN4  ⚠️ 10kΩ pull-down to GND!
+GPIO 25 → ENA (PWM Left)
+GPIO 33 → ENB (PWM Right)
+
+🔵 *SONAR FRONT (HC-SR04 #1)*
+GPIO 5  → TRIG
+GPIO 18 → ECHO ⚠️ via 1kΩ+2kΩ divider!
+
+🔵 *SONAR SIDE (HC-SR04 #2)*
+GPIO 19 → TRIG
+GPIO 23 → ECHO ⚠️ via 1kΩ+2kΩ divider!
+
+🟣 *SERVO 1 — Right Radar Sweep (90°–170°)*
+GPIO 13 → Signal (Orange wire)
+
+🟣 *SERVO 2 — Left Radar Sweep (0°–90°)*
+GPIO 15 → Signal (Orange wire)
+
+🟢 *GPS (NEO-6M)*
+GPIO 16 → GPS TX  (ESP32 RX2)
+GPIO 17 → GPS RX  (ESP32 TX2)
+
+🟡 *COMPASS (GY-271 / QMC5883L)*
+GPIO 21 → SDA
+GPIO 22 → SCL
+
+🟠 *BUZZER*
+GPIO 4  → Buzzer (+)
+GND     → Buzzer (−)
+
+🟠 *BATTERY ADC*
+GPIO 36 → Middle of 100kΩ + 22kΩ divider
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+🔧 *L298N MOTOR DRIVER*
+VSS → 5V (logic power from Buck)
+VS  → 12V (motor power from Battery)
+GND → Common GND
+OUT1 + OUT2 → LEFT motors 1+2 (parallel)
+OUT3 + OUT4 → RIGHT motors 3+4 (parallel)
+⚠️ Motor pairs MUST be identical model!
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+🛰️ *GPS (NEO-6M)*
+VCC → 3.3V from ESP32 3V3 pin
+GND → GND
+TX  → GPIO 16
+RX  → GPIO 17
+📌 Mount on rear mast, antenna face UP
+📌 15cm+ away from ESP32 WiFi antenna
+📌 20cm+ from L298N motor driver
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+🧭 *COMPASS (GY-271 / QMC5883L)*
+VCC  → 3.3V
+GND  → GND
+SDA  → GPIO 21
+SCL  → GPIO 22
+DRDY → Not connected
+📌 Mount on front mast, LEVEL
+📌 20cm+ from all motors and battery
+📌 If wire > 20cm, add 4.7kΩ pull-ups
+    on SDA + SCL to 3.3V
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+📷 *ESP32-CAM*
+5V  → Buck Converter output
+GND → Common GND
+📌 NO direct wire to main ESP32
+📌 Communicates via WiFi only
+📌 Flash separately with USB-TTL adapter
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+🟣 *SERVO × 2 (SG90)*
+Red wire   → 5V from Buck
+Brown wire → GND
+Orange wire → GPIO 13 (Servo 1 — Right Radar)
+Orange wire → GPIO 15 (Servo 2 — Left Radar)
+📌 Add 100μF capacitor at 5V rail near servos
+📌 Prevents servo jitter and ESP32 brownout
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+🔋 *BATTERY VOLTAGE DIVIDER*
+Battery(+) 12V → 100kΩ → junction → GPIO 36
+junction → 22kΩ → GND
+📌 Ratio: (100k+22k)/22k = 5.545
+📌 12.6V → 2.27V at GPIO (safe for 3.3V ADC)
+📌 Use ONLY 100kΩ + 22kΩ
+📌 DO NOT use 47kΩ — pushes 4V → burns ESP32!
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+⚡ *HC-SR04 ECHO VOLTAGE DIVIDER*
+(Do this for BOTH sonars — Front + Side!)
+ECHO pin → 1kΩ → GPIO pin
+GPIO pin → 2kΩ → GND
+📌 HC-SR04 ECHO = 5V output
+📌 ESP32 GPIO max = 3.3V
+📌 Divider: 5V × 2k/(1k+2k) = 3.33V ✅
+📌 Without divider = ESP32 fried! 🔥
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+⚠️ *CRITICAL RULES*
+
+🚫 NEVER connect GPIO 6,7,8,9,10,11
+   (internal flash — bricks ESP32!)
+
+🚫 NEVER connect ECHO pin directly
+   (always use 1kΩ+2kΩ divider)
+
+🚫 NEVER use 47kΩ for battery ADC
+   (use 100kΩ+22kΩ only)
+
+✅ GPIO 12 needs 10kΩ pull-down to GND
+   (strapping pin — causes boot fail!)
+
+✅ GPIO 15 is strapping pin — safe with
+   servo (idles LOW at boot) but may
+   suppress boot debug output on Serial
+
+✅ ALL GNDs must connect together
+   (Battery + Buck + ESP32 + L298N
+   + all sensors = ONE common GND)
+
+✅ Power-up order:
+1️⃣ Connect all GNDs first
+2️⃣ Connect signal wires
+3️⃣ Connect 5V to sensors
+4️⃣ Connect 5V to ESP32 VIN
+5️⃣ Connect 12V to L298N last
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+📌 *PWM CHANNEL ALLOCATION*
+Channel 0 → ENA (Motor Left Speed)
+Channel 1 → ENB (Motor Right Speed)
+Servo lib → Manages own channels (8-15)
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+📌 *FORBIDDEN GPIO PINS*
+GPIO 6,7,8,9,10,11 = NEVER USE (flash)
+GPIO 34,35,36,39 = INPUT ONLY (no output)
+
+📌 *FREE GPIO FOR FUTURE FEATURES*
+GPIO 0  ⚠️ strapping pin (use with care)
+GPIO 2  → Free (output capable)
+GPIO 32 → Free (output capable)
+GPIO 34 → Input only (free)
+GPIO 35 → Input only (free)
+GPIO 39 → Input only (free)
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+🔌 *RECOMMENDED DECOUPLING CAPS*
+100μF + 0.1μF → 5V rail near servos
+10μF → Near each HC-SR04 VCC
+10-47μF → ESP32 VIN input
+📌 Prevents brownouts, ADC noise,
+   and servo jitter on 5kg chassis
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+📊 *FULL GPIO MAP (18 pins used)*
+
+GPIO 4  → Buzzer (digital)
+GPIO 5  → Front Sonar TRIG
+GPIO 12 → L298N IN4 ⚠️ 10kΩ pull-down!
+GPIO 13 → Right Servo (Radar 90°-170°)
+GPIO 14 → L298N IN3
+GPIO 15 → Left Servo (Radar 0°-90°) ⚠️ strap
+GPIO 16 → GPS RX2 (← GPS TX)
+GPIO 17 → GPS TX2 (→ GPS RX)
+GPIO 18 → Front Sonar ECHO ⚠️ divider!
+GPIO 19 → Side Sonar TRIG
+GPIO 21 → Compass SDA (I2C)
+GPIO 22 → Compass SCL (I2C)
+GPIO 23 → Side Sonar ECHO ⚠️ divider!
+GPIO 25 → Motor ENA (PWM Ch0)
+GPIO 26 → L298N IN1
+GPIO 27 → L298N IN2
+GPIO 33 → Motor ENB (PWM Ch1)
+GPIO 36 → Battery ADC (input only)
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+🤖 *TRAXIS v49.0 · SAE LEVEL 4 UGV*
+ESP32 + L298N + HC-SR04×2 + SG90×2
++ NEO-6M + GY-271 + ESP32-CAM
++ 4× DC Motors + 12V Battery
++ Buck Converter + Buzzer
++ Dual Radar Sweep + Side Sonar
++ Battery Monitoring + Geofence
+━━━━━━━━━━━━━━━━━━━━━━━━
