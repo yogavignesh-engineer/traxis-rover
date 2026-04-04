@@ -796,8 +796,8 @@ bool loadFullMissionState() {
     corridorMinLng=nvs.getDouble("mCorridorMinLng",0.0); corridorMaxLng=nvs.getDouble("mCorridorMaxLng",0.0);
     corridorGeofenceActive=nvs.getBool("mCorridorActive",false);
     missionActive=true;
-    Serial.printf("[NVS] Full mission loaded: %s mode, WP %d/%d\n",
     loadObstacleMap();
+    Serial.printf("[NVS] Full mission loaded: %s mode, WP %d/%d\n",
         breadcrumbMode?"breadcrumb":"waypoint",
         breadcrumbMode?currentBreadcrumbIdx+1:currentMissionIdx+1,
         breadcrumbMode?totalBreadcrumbs:totalMissionWaypoints);
@@ -1914,6 +1914,30 @@ float computeVFHStarSteering(float goalBearing, int depth) {
     return (RADAR_CENTER_SLOT-(float)bestTraj.slot)/RADAR_CENTER_SLOT*PID_STEER_MAX;
 }
 
+// V60: Stanley Controller (DARPA Grand Challenge winner)
+float computeStanleySteering(float targetBearing, double dist) {
+    float headingError = targetBearing - headingSmoothed;
+    if (headingError > 180.0f) headingError -= 360.0f;
+    if (headingError < -180.0f) headingError += 360.0f;
+    float xte = computeCrossTrackError();
+    float k = 0.8f;
+    float stanleyRad = headingError * (float)M_PI / 180.0f + atan2f(k * xte, max((float)dist, 0.5f));
+    return constrain(stanleyRad * 180.0f / (float)M_PI, -PID_STEER_MAX, PID_STEER_MAX);
+}
+
+// V60: Hybrid steering - Pure Pursuit + Stanley
+float computeHybridSteering(double tLat, double tLng, float speedMs) {
+    double dist = calcDistance(curLat, curLng, tLat, tLng);
+    float targetBearing = (float)calcBearing(curLat, curLng, tLat, tLng);
+    float pp = computePurePursuitSteering(tLat, tLng, speedMs);
+    float stanley = computeStanleySteering(targetBearing, dist);
+    if (dist < 0.1) return stanley;
+    if (dist > 5.0) return pp;
+    if (dist < 1.5) return stanley;
+    float t = constrain((float)(dist - 1.5) / 3.5f, 0.0f, 1.0f);
+    return stanley * (1.0f - t) + pp * t;
+}
+
 float computeVFHSteering(float goalBearing) {
     static float hist[RADAR_SLOTS];
 
@@ -2623,7 +2647,7 @@ void executeNavigation() {
     // VFH preemptive bias in caution zone
     if (frontDistance<OBS_CAUTION&&frontDistance>=OBS_AVOID_ENTER) {
         float urgency=constrain((float)(OBS_CAUTION-frontDistance)/(float)(OBS_CAUTION-OBS_AVOID_ENTER),0.0f,1.0f);
-        float vfhSteer=computeVFHSteering((float)bearing);
+        float vfhSteer=computeVFHStarSteering((float)bearing, 2);  // V60: VFH* with 2-step lookahead
         steer=steer*(1.0f-urgency*0.45f)+vfhSteer*urgency*0.45f;
     }
 

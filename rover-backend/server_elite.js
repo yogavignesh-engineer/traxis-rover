@@ -206,6 +206,10 @@ let pendingDisconnectCleanup = setInterval(() => {
     }
 }, 10000);
 
+// Cleanup on server shutdown
+process.on('SIGINT', () => { clearInterval(pendingDisconnectCleanup); process.exit(); });
+process.on('SIGTERM', () => { clearInterval(pendingDisconnectCleanup); process.exit(); });
+
 // ── Utility ───────────────────────────────────────────────────────────────
 function calculateDistance(lat1, lng1, lat2, lng2) {
     const R = 6371000, p1 = lat1*Math.PI/180, p2 = lat2*Math.PI/180;
