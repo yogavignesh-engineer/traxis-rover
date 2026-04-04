@@ -567,6 +567,21 @@ export default function MissionControl() {
         return () => navigator.geolocation.clearWatch(watchId);
     }, []);
 
+    // ═══ EMERGENCY STOP (must be before socket useEffect) ═══
+    const emergencyStop = useCallback(() => {
+        setIsShaking(true);
+        setTimeout(() => setIsShaking(false), 500);
+        activeCommand.current = null;
+        missionLockRef.current = false;
+        socket.emit('emergency-stop');
+        socket.emit('command', { type: 'STOP' });
+        setMissionActive(false);
+        setRthActive(false);
+        setActiveControl(null);
+        addLog("🚨 E-STOP");
+        speakTactical("Emergency stop engaged.");
+    }, [addLog]);
+
     // ═══ SOCKET ═══
     useEffect(() => {
         // Use refs to avoid stale closures in socket handlers
@@ -786,19 +801,6 @@ export default function MissionControl() {
             speakTactical("Route calculated. Autonomous dispatch engaged.");
         }
     };
-    const emergencyStop = useCallback(() => {
-        setIsShaking(true);
-        setTimeout(() => setIsShaking(false), 500);
-        activeCommand.current = null;
-        missionLockRef.current = false;
-        socket.emit('emergency-stop');
-        socket.emit('command', { type: 'STOP' });
-        setMissionActive(false);
-        setRthActive(false);
-        setActiveControl(null);
-        addLog("🚨 E-STOP");
-        speakTactical("Emergency stop engaged.");
-    }, [addLog]);
     const returnToMe = () => {
         if (!userLocation) { addLog("⚠ ENABLE GPS"); return; }
         socket.emit('set-home', { lat: userLocation[0], lng: userLocation[1] });
