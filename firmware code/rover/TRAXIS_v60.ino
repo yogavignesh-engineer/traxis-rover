@@ -1,6 +1,6 @@
 /**
  * ════════════════════════════════════════════════════════════════════════════════
- * 🧠 TRAXIS FIRMWARE v59.1 ELITE — SAE LEVEL 4 AUTONOMOUS UGV
+ * 🧠 TRAXIS FIRMWARE v60.0 ELITE — SAE LEVEL 4 AUTONOMOUS UGV
  *    T — Terrain  R — Responsive  A — Autonomous  X — eXploration
  *    I — Intelligent  S — System
  *
@@ -2993,7 +2993,7 @@ PreFlightResult simulateMission(Waypoint* wps, int count) {
         }
     }
     for (int i=0; i<count; i++) {
-        double d = calcDistance(curLat, curLng, wps[i].lat, wps[i].lng);
+        double d = calcDistance(simLat, simLng, wps[i].lat, wps[i].lng);
         r.estimatedDistance += (float)d;
         if (homeBaseSet && calcDistance(homeBaseLat, homeBaseLng, wps[i].lat, wps[i].lng) > GEOFENCE_RADIUS) {
             r.geofenceViolations++;
@@ -3910,7 +3910,7 @@ void NetworkBrainTask(void* pvParameters) {
     static unsigned long reconnectDelayMs = 1000;
     static unsigned long lastReconnectAttempt = 0;
     static bool wifiDown=false;
-    for (;;) {
+    for (;) {
         esp_task_wdt_reset();
         if (WiFi.status()!=WL_CONNECTED){
             wifiDown=true;
@@ -3972,7 +3972,7 @@ static unsigned long lastManualCmd=0;
 
 void LizardBrainTask(void* pvParameters) {
     esp_task_wdt_add(NULL);
-    for (;;) {
+    for (;) {
         esp_task_wdt_reset();
 
         CommandPacket p;
