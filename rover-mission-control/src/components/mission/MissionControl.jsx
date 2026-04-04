@@ -334,13 +334,10 @@ function MapInvalidator() {
 // 🗣️ The J.A.R.V.I.S. Voice Synthesizer
 const speakTactical = (text) => {
     if (!("speechSynthesis" in window)) return;
-    // Only cancel our own utterances, not system TTS
-    const utterances = window.speechSynthesis.getUtterances();
-    const ourUtterances = utterances.filter(u => u._traxis);
-    ourUtterances.forEach(u => window.speechSynthesis.cancel());
+    // Cancel any ongoing speech (standard API)
+    window.speechSynthesis.cancel();
     
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance._traxis = true; // Mark as ours
     utterance.pitch = 0.8;
     utterance.rate = 1.1;
     const voices = window.speechSynthesis.getVoices();
