@@ -1,0 +1,1131 @@
+/* ╔══════════════════════════════════════════════════════════════════════════╗
+   ║  TRAXIS 2026 — TACTICAL MINIMALISM & KINETIC DATA DESIGN SYSTEM       ║
+   ║  Holographic Shader • Oxygen Cyan • Fresnel Edge Glow • Circuit Pulse ║
+   ║  Floating Islands • Command Arch • Refractive Glass-Morphism 2.0      ║
+   ╚══════════════════════════════════════════════════════════════════════════╝ */
+
+/* ═══════════════════════════════════════════════════
+   1. 2026 COLOR SCIENCE — "Oxygen Cyan → Electric Cobalt"
+   ═══════════════════════════════════════════════════ */
+:root {
+  /* ─── Primary: Oxygen Cyan → Electric Cobalt gradient ─── */
+  --tx-cyan: #00F2FF;
+  --tx-cyan-dim: #00BCD4;
+  --tx-cyan-glow: rgba(0, 242, 255, 0.45);
+  --tx-cyan-subtle: rgba(0, 242, 255, 0.08);
+  --tx-cyan-ambient: rgba(0, 242, 255, 0.03);
+  --tx-cobalt: #2D5BFF;
+  --tx-cobalt-glow: rgba(45, 91, 255, 0.4);
+
+  /* ─── Secondary: Hazard Orange (sparingly for alerts) ─── */
+  --tx-orange: #FFAC00;
+  --tx-orange-glow: rgba(255, 172, 0, 0.4);
+  --tx-orange-subtle: rgba(255, 172, 0, 0.08);
+
+  /* ─── Danger: Threat Crimson ─── */
+  --tx-crimson: #FF2A4A;
+  --tx-crimson-glow: rgba(255, 42, 74, 0.5);
+  --tx-crimson-subtle: rgba(255, 42, 74, 0.08);
+
+  /* ─── Success: Signal Emerald ─── */
+  --tx-emerald: #00FFA3;
+  --tx-emerald-glow: rgba(0, 255, 163, 0.4);
+
+  /* ─── Neural: Deep Violet ─── */
+  --tx-violet: #7B61FF;
+  --tx-violet-glow: rgba(123, 97, 255, 0.4);
+
+  /* ─── Backgrounds: Obsidian Matte ─── */
+  --tx-void: #02030A;
+  --tx-obsidian: #05070A;
+  --tx-deep: #080B12;
+  --tx-surface: #0C1018;
+
+  /* ─── Glass: Refractive Hologram ─── */
+  --tx-glass: rgba(15, 20, 25, 0.7);
+  --tx-glass-heavy: rgba(10, 14, 20, 0.85);
+  --tx-glass-light: rgba(20, 28, 38, 0.55);
+  --tx-glass-border: rgba(0, 242, 255, 0.12);
+  --tx-glass-border-hover: rgba(0, 242, 255, 0.35);
+  --tx-glass-blur: 20px;
+
+  /* ─── Text hierarchy ─── */
+  --tx-text-primary: #E8ECF4;
+  --tx-text-secondary: #7B8BA8;
+  --tx-text-muted: #3D4A5E;
+  --tx-text-dim: #222B3A;
+
+  /* ─── Typography ─── */
+  --font-display: 'Orbitron', 'Geist Mono', system-ui;
+  --font-mono: 'Geist Mono', 'JetBrains Mono', 'SF Mono', monospace;
+  --font-body: 'Rajdhani', 'Inter', system-ui;
+
+  /* ─── Spacing & Radius ─── */
+  --radius-island: 20px;
+  --radius-panel: 14px;
+  --radius-button: 10px;
+  --island-margin: 16px;
+
+  /* ─── Depth ─── */
+  --depth-island: 0 8px 32px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.4);
+  --depth-elevated: 0 16px 48px rgba(0, 0, 0, 0.7), 0 4px 16px rgba(0, 0, 0, 0.5);
+  --depth-float: 0 24px 64px rgba(0, 0, 0, 0.8);
+}
+
+/* ═══════════════════════════════════════════════════
+   2. OBSIDIAN MATTE BODY — Noise Grain + Depth
+   ═══════════════════════════════════════════════════ */
+body {
+  background-color: var(--tx-obsidian) !important;
+  color: var(--tx-text-primary);
+  font-family: var(--font-body);
+  overflow: hidden;
+}
+
+/* Noise grain texture overlay (2% opacity — physical monitor feel) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  pointer-events: none;
+  opacity: 0.025;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  animation: grainDrift 0.4s steps(3) infinite;
+}
+
+@keyframes grainDrift {
+  0%   { transform: translate(0, 0); }
+  33%  { transform: translate(-3%, -4%); }
+  66%  { transform: translate(4%, -2%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Subtle CRT scanlines */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  pointer-events: none;
+  opacity: 0.12;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+}
+
+/* ═══════════════════════════════════════════════════
+   3. HOLOGRAPHIC PANEL — Refractive Glass-Morphism 2.0
+   Fresnel Edge Glow • Chromatic Shimmer • Depth Layers
+   ═══════════════════════════════════════════════════ */
+.holo-panel {
+  background: var(--tx-glass);
+  backdrop-filter: blur(var(--tx-glass-blur)) saturate(180%) brightness(1.03);
+  -webkit-backdrop-filter: blur(var(--tx-glass-blur)) saturate(180%) brightness(1.03);
+  border: 1px solid var(--tx-glass-border);
+  border-radius: var(--radius-panel);
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    var(--depth-island),
+    0 0 40px var(--tx-cyan-ambient),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 0 30px rgba(0, 242, 255, 0.015);
+  transition:
+    border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Fresnel Edge Glow — edges glow brighter at angles */
+.holo-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(135deg, rgba(0, 242, 255, 0.06) 0%, transparent 40%),
+    linear-gradient(315deg, rgba(45, 91, 255, 0.04) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Holographic shimmer sweep */
+.holo-panel::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(0, 242, 255, 0.025),
+    rgba(0, 242, 255, 0.05),
+    rgba(0, 242, 255, 0.025),
+    transparent
+  );
+  animation: holoShimmer 10s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+}
+
+@keyframes holoShimmer {
+  0%   { transform: translateX(-120%); }
+  50%  { transform: translateX(260%); }
+  100% { transform: translateX(-120%); }
+}
+
+.holo-panel:hover {
+  border-color: var(--tx-glass-border-hover);
+  box-shadow:
+    var(--depth-elevated),
+    0 0 60px rgba(0, 242, 255, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 50px rgba(0, 242, 255, 0.025);
+  transform: translateY(-2px);
+}
+
+/* Top specular light bar */
+.holo-panel-lightbar {
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(0, 242, 255, 0.4) 30%,
+    rgba(255, 255, 255, 0.12) 50%,
+    rgba(0, 242, 255, 0.4) 70%,
+    transparent
+  );
+  z-index: 2;
+  animation: lightbarPulse 4s ease-in-out infinite;
+}
+
+@keyframes lightbarPulse {
+  0%, 100% { opacity: 0.5; }
+  50%      { opacity: 1; }
+}
+
+/* ═══════════════════════════════════════════════════
+   4. FLOATING ISLAND LAYOUT — 20px Margin System
+   ═══════════════════════════════════════════════════ */
+.floating-island {
+  margin: var(--island-margin);
+  border-radius: var(--radius-island);
+  position: relative;
+}
+
+/* Levitation shadow — panels float above the map */
+.floating-island::before {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 10%;
+  right: 10%;
+  height: 8px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.3) 0%,
+    transparent 70%
+  );
+  filter: blur(4px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ═══════════════════════════════════════════════════
+   5. COMMAND ARCH — Curved Top Bar (Helmet Visor Feel)
+   ═══════════════════════════════════════════════════ */
+.command-arch {
+  background: var(--tx-glass-heavy);
+  backdrop-filter: blur(36px) saturate(200%);
+  -webkit-backdrop-filter: blur(36px) saturate(200%);
+  border: 1px solid var(--tx-glass-border);
+  border-top: none;
+  border-radius: 0 0 40px 40px;
+  clip-path: ellipse(55% 100% at 50% 0%);
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.5),
+    0 8px 40px rgba(0, 0, 0, 0.3),
+    0 0 60px var(--tx-cyan-ambient),
+    inset 0 -1px 0 rgba(0, 242, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+  padding: 12px 40px 16px;
+}
+
+/* Arch bottom glow line */
+.command-arch::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 15%;
+  right: 15%;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent,
+    var(--tx-cyan) 50%,
+    transparent
+  );
+  opacity: 0.3;
+  animation: archPulse 3s ease-in-out infinite;
+}
+
+@keyframes archPulse {
+  0%, 100% { opacity: 0.2; }
+  50%      { opacity: 0.5; }
+}
+
+/* ═══════════════════════════════════════════════════
+   6. CIRCUIT-PULSE BUTTONS — Energy Traveling Border
+   ═══════════════════════════════════════════════════ */
+.circuit-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 16px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--tx-text-primary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-button);
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* The circuit-pulse traveling border */
+.circuit-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--circuit-angle, 0deg),
+    transparent 0deg,
+    var(--tx-cyan) 30deg,
+    var(--tx-cobalt) 60deg,
+    transparent 90deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: circuitRotate 3s linear infinite;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.circuit-btn:hover::before {
+  opacity: 1;
+}
+
+/* Inner glow on hover */
+.circuit-btn::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: rgba(0, 242, 255, 0.04);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.circuit-btn:hover::after {
+  opacity: 1;
+}
+
+/* Static subtle border when not hovered */
+.circuit-btn {
+  box-shadow: inset 0 0 0 1px rgba(0, 242, 255, 0.12);
+}
+
+.circuit-btn:active {
+  transform: scale(0.97);
+}
+
+@keyframes circuitRotate {
+  0%   { --circuit-angle: 0deg; }
+  100% { --circuit-angle: 360deg; }
+}
+
+/* Register custom property for animation */
+@property --circuit-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* ─── Button Variants ─── */
+.circuit-btn-primary {
+  color: var(--tx-cyan);
+  box-shadow: inset 0 0 0 1px rgba(0, 242, 255, 0.25);
+}
+
+.circuit-btn-primary:hover {
+  background: rgba(0, 242, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(0, 242, 255, 0.4), 0 0 20px rgba(0, 242, 255, 0.1);
+}
+
+.circuit-btn-danger {
+  color: var(--tx-crimson);
+  box-shadow: inset 0 0 0 1px rgba(255, 42, 74, 0.25);
+}
+
+.circuit-btn-danger::before {
+  background: conic-gradient(
+    from var(--circuit-angle, 0deg),
+    transparent 0deg,
+    var(--tx-crimson) 40deg,
+    transparent 80deg,
+    transparent 360deg
+  );
+}
+
+.circuit-btn-danger:hover {
+  background: rgba(255, 42, 74, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 42, 74, 0.4), 0 0 20px rgba(255, 42, 74, 0.15);
+}
+
+.circuit-btn-success {
+  color: var(--tx-emerald);
+  box-shadow: inset 0 0 0 1px rgba(0, 255, 163, 0.25);
+}
+
+.circuit-btn-success::before {
+  background: conic-gradient(
+    from var(--circuit-angle, 0deg),
+    transparent 0deg,
+    var(--tx-emerald) 40deg,
+    transparent 80deg,
+    transparent 360deg
+  );
+}
+
+/* E-STOP — Maximum danger, pulsing red */
+.circuit-btn-estop {
+  color: #fff;
+  font-weight: 900;
+  letter-spacing: 0.3em;
+  background:
+    radial-gradient(ellipse 120% 80% at 50% 120%, rgba(255, 42, 74, 0.15), transparent 60%),
+    linear-gradient(180deg, rgba(255, 42, 74, 0.12) 0%, rgba(180, 0, 40, 0.06) 100%);
+  border: 2px solid rgba(255, 42, 74, 0.5);
+  box-shadow:
+    0 0 20px rgba(255, 42, 74, 0.12),
+    0 0 60px rgba(255, 42, 74, 0.04),
+    inset 0 1px 0 rgba(255, 100, 120, 0.08);
+  text-shadow: 0 0 12px rgba(255, 42, 74, 0.4);
+}
+
+.circuit-btn-estop::before {
+  animation-duration: 2s;
+  opacity: 0.6;
+  background: conic-gradient(
+    from var(--circuit-angle, 0deg),
+    transparent 0deg,
+    var(--tx-crimson) 60deg,
+    rgba(255, 100, 50, 0.8) 90deg,
+    transparent 120deg,
+    transparent 360deg
+  );
+}
+
+.circuit-btn-estop:hover {
+  background:
+    radial-gradient(ellipse 120% 80% at 50% 120%, rgba(255, 42, 74, 0.3), transparent 60%),
+    linear-gradient(180deg, rgba(255, 42, 74, 0.25) 0%, rgba(180, 0, 40, 0.15) 100%);
+  box-shadow:
+    0 0 40px rgba(255, 42, 74, 0.3),
+    0 0 80px rgba(255, 42, 74, 0.1),
+    inset 0 0 30px rgba(255, 42, 74, 0.08);
+  border-color: rgba(255, 42, 74, 0.9);
+}
+
+/* RTB Button — Homing beacon sweep */
+.circuit-btn-rtb {
+  color: var(--tx-emerald);
+  box-shadow: inset 0 0 0 1.5px rgba(0, 255, 163, 0.3);
+  background:
+    radial-gradient(ellipse 100% 80% at 50% 110%, rgba(0, 255, 163, 0.06), transparent 60%);
+  text-shadow: 0 0 10px rgba(0, 255, 163, 0.3);
+}
+
+.circuit-btn-rtb::before {
+  background: conic-gradient(
+    from var(--circuit-angle, 0deg),
+    transparent 0deg,
+    var(--tx-emerald) 40deg,
+    transparent 80deg,
+    transparent 360deg
+  );
+  animation-duration: 4s;
+  opacity: 0.5;
+}
+
+/* ═══════════════════════════════════════════════════
+   7. REACTIVE CHROMATIC ABERRATION — Scales with error
+   ═══════════════════════════════════════════════════ */
+.chromatic-stress-low {
+  animation: chromaticStress 0.15s steps(2) infinite;
+}
+
+.chromatic-stress-high {
+  animation: chromaticStressHigh 0.1s steps(3) infinite;
+}
+
+@keyframes chromaticStress {
+  0%   { filter: none; }
+  50%  { filter: drop-shadow(1px 0 0 rgba(255, 42, 74, 0.3)) drop-shadow(-1px 0 0 rgba(0, 242, 255, 0.3)); }
+  100% { filter: none; }
+}
+
+@keyframes chromaticStressHigh {
+  0%   { filter: none; transform: translate(0); }
+  33%  { filter: drop-shadow(2px 0 0 rgba(255, 42, 74, 0.5)) drop-shadow(-2px 0 0 rgba(0, 242, 255, 0.5)); transform: translate(-1px, 0.5px); }
+  66%  { filter: drop-shadow(-1px 0 0 rgba(255, 42, 74, 0.4)) drop-shadow(1px 0 0 rgba(45, 91, 255, 0.4)); transform: translate(1px, -0.5px); }
+  100% { filter: none; transform: translate(0); }
+}
+
+/* ═══════════════════════════════════════════════════
+   8. HOLOGRAPHIC HEADER — Section titles
+   ═══════════════════════════════════════════════════ */
+.holo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background: linear-gradient(90deg,
+    rgba(0, 242, 255, 0.06) 0%,
+    transparent 60%
+  );
+  border-bottom: 1px solid rgba(0, 242, 255, 0.08);
+  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+  position: relative;
+  z-index: 2;
+}
+
+.holo-header-title {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--tx-cyan);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-shadow: 0 0 12px var(--tx-cyan-glow);
+}
+
+.holo-badge-live {
+  font-size: 7px;
+  letter-spacing: 0.15em;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: rgba(0, 255, 163, 0.12);
+  color: var(--tx-emerald);
+  border: 1px solid rgba(0, 255, 163, 0.25);
+  animation: badgePulse2026 2s ease-in-out infinite;
+}
+
+@keyframes badgePulse2026 {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 255, 163, 0.2); }
+  50%      { box-shadow: 0 0 10px 2px rgba(0, 255, 163, 0.15); }
+}
+
+.holo-badge-idle {
+  font-size: 7px;
+  letter-spacing: 0.15em;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: rgba(0, 242, 255, 0.06);
+  color: rgba(0, 242, 255, 0.5);
+  border: 1px solid rgba(0, 242, 255, 0.12);
+}
+
+/* ═══════════════════════════════════════════════════
+   9. METRIC DISPLAY — Telemetry precision typography
+   ═══════════════════════════════════════════════════ */
+.metric-row-2026 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+}
+
+.metric-label-2026 {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--tx-text-secondary);
+  text-shadow: 0 0 8px rgba(0, 242, 255, 0.08);
+}
+
+.metric-value-2026 {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--tx-text-primary);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 8px rgba(0, 242, 255, 0.15), 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Sub-pixel phosphor glow on all data values */
+.phosphor-text {
+  text-shadow: 0 0 6px var(--tx-cyan-glow), 0 0 12px rgba(0, 242, 255, 0.15);
+}
+
+/* ═══════════════════════════════════════════════════
+   10. PROGRESS BAR — Liquid ripple effect
+   ═══════════════════════════════════════════════════ */
+.liquid-bar {
+  position: relative;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.liquid-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  width: 100%;
+  transform-origin: left center;
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform;
+  position: relative;
+  background: linear-gradient(90deg, var(--tx-cyan), var(--tx-cobalt));
+}
+
+/* Liquid ripple tip */
+.liquid-bar-fill::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  right: -2px;
+  width: 8px;
+  height: 10px;
+  background: inherit;
+  border-radius: 50%;
+  filter: blur(3px);
+  opacity: 0.8;
+  animation: liquidTip 1.5s ease-in-out infinite;
+}
+
+@keyframes liquidTip {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50%      { transform: scale(1.4); opacity: 1; }
+}
+
+/* ═══════════════════════════════════════════════════
+   11. STATUS INDICATORS — 2026 Premium
+   ═══════════════════════════════════════════════════ */
+.status-beacon {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  position: relative;
+}
+
+.status-beacon-online {
+  background: var(--tx-emerald);
+  box-shadow: 0 0 8px var(--tx-emerald-glow), 0 0 20px rgba(0, 255, 163, 0.2);
+}
+
+.status-beacon-online::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid var(--tx-emerald);
+  animation: beaconRing 2.5s ease-in-out infinite;
+  opacity: 0;
+}
+
+@keyframes beaconRing {
+  0%, 100% { transform: scale(1); opacity: 0; }
+  50%      { transform: scale(1.8); opacity: 0.4; }
+}
+
+.status-beacon-offline {
+  background: var(--tx-crimson);
+  animation: beaconBlink 1s ease-in-out infinite;
+}
+
+@keyframes beaconBlink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.3; }
+}
+
+/* ═══════════════════════════════════════════════════
+   12. HOVER SPARK — Micro-interaction for Power Core
+   ═══════════════════════════════════════════════════ */
+.hover-spark {
+  position: relative;
+  overflow: hidden;
+}
+
+.hover-spark::after {
+  content: '';
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    rgba(0, 242, 255, 0.4) 0%,
+    rgba(0, 242, 255, 0.1) 30%,
+    transparent 70%
+  );
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hover-spark:hover::after {
+  transform: translate(-50%, -50%) scale(1.5);
+  opacity: 1;
+}
+
+/* ═══════════════════════════════════════════════════
+   13. SATELLITE WARNING — Thin vibrating line
+   ═══════════════════════════════════════════════════ */
+.sat-warning-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 1000;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    var(--tx-crimson) 20%,
+    var(--tx-orange) 50%,
+    var(--tx-crimson) 80%,
+    transparent 100%
+  );
+  animation: satVibrate 0.15s steps(2) infinite, satPulse 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes satVibrate {
+  0%   { transform: translateX(0); }
+  50%  { transform: translateX(2px); }
+  100% { transform: translateX(-1px); }
+}
+
+@keyframes satPulse {
+  0%, 100% { opacity: 0.6; }
+  50%      { opacity: 1; }
+}
+
+/* Small label under the line */
+.sat-warning-label {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1001;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--tx-crimson);
+  text-shadow: 0 0 10px var(--tx-crimson-glow);
+  pointer-events: none;
+  animation: satPulse 2s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════════════════════════
+   14. SCANNING RING — GPS coordinate pulse
+   ═══════════════════════════════════════════════════ */
+.scanning-ring {
+  animation: scanRingExpand 2s ease-out infinite;
+}
+
+@keyframes scanRingExpand {
+  0%   { transform: scale(0.8); opacity: 0.8; stroke-width: 3; }
+  100% { transform: scale(2.5); opacity: 0; stroke-width: 0.5; }
+}
+
+/* ═══════════════════════════════════════════════════
+   15. CORNER BRACKETS — 2026 Cyan Premium
+   ═══════════════════════════════════════════════════ */
+.corner-bracket-2026 {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.corner-bracket-2026::before,
+.corner-bracket-2026::after {
+  content: '';
+  position: absolute;
+  background: var(--tx-cyan);
+  opacity: 0.2;
+  transition: opacity 0.6s ease;
+}
+
+.corner-bracket-2026::before { width: 100%; height: 1px; }
+.corner-bracket-2026::after  { width: 1px; height: 100%; }
+
+.corner-bracket-2026.tl { top: 12px; left: 12px; }
+.corner-bracket-2026.tl::before { top: 0; left: 0; }
+.corner-bracket-2026.tl::after  { top: 0; left: 0; }
+
+.corner-bracket-2026.tr { top: 12px; right: 12px; }
+.corner-bracket-2026.tr::before { top: 0; right: 0; }
+.corner-bracket-2026.tr::after  { top: 0; right: 0; }
+
+.corner-bracket-2026.bl { bottom: 12px; left: 12px; }
+.corner-bracket-2026.bl::before { bottom: 0; left: 0; }
+.corner-bracket-2026.bl::after  { bottom: 0; left: 0; }
+
+.corner-bracket-2026.br { bottom: 12px; right: 12px; }
+.corner-bracket-2026.br::before { bottom: 0; right: 0; }
+.corner-bracket-2026.br::after  { bottom: 0; right: 0; }
+
+/* Corner dot glow */
+.corner-bracket-2026 .bracket-dot {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--tx-cyan);
+  box-shadow: 0 0 8px var(--tx-cyan);
+  opacity: 0.5;
+  animation: bracketDotPulse 3s ease-in-out infinite;
+}
+
+.corner-bracket-2026.tl .bracket-dot { top: -1px; left: -1px; }
+.corner-bracket-2026.tr .bracket-dot { top: -1px; right: -1px; }
+.corner-bracket-2026.bl .bracket-dot { bottom: -1px; left: -1px; }
+.corner-bracket-2026.br .bracket-dot { bottom: -1px; right: -1px; }
+
+@keyframes bracketDotPulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.9); }
+  50%      { opacity: 0.8; transform: scale(1.2); }
+}
+
+/* ═══════════════════════════════════════════════════
+   16. DATA TICKER — Bottom scrolling telemetry strip
+   ═══════════════════════════════════════════════════ */
+.data-ticker-2026 {
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  height: 20px;
+  line-height: 20px;
+}
+
+.data-ticker-2026 .ticker-content {
+  display: inline-flex;
+  gap: 40px;
+  animation: tickerScroll 40s linear infinite;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: rgba(0, 242, 255, 0.3);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+@keyframes tickerScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ═══════════════════════════════════════════════════
+   17. MODE PILLS — Premium segmented control
+   ═══════════════════════════════════════════════════ */
+.mode-pill-group-2026 {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.mode-pill-2026 {
+  padding: 6px 18px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  background: transparent;
+  color: var(--tx-text-muted);
+}
+
+.mode-pill-2026:hover {
+  color: var(--tx-text-secondary);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.mode-pill-2026.active {
+  color: var(--tx-void);
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--tx-cyan), var(--tx-cobalt));
+  box-shadow:
+    0 0 15px var(--tx-cyan-glow),
+    0 0 30px rgba(0, 242, 255, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* ═══════════════════════════════════════════════════
+   18. DIVIDERS — Subtle holographic separators
+   ═══════════════════════════════════════════════════ */
+.holo-divider {
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(0, 242, 255, 0.15) 20%,
+    rgba(0, 242, 255, 0.25) 50%,
+    rgba(0, 242, 255, 0.15) 80%,
+    transparent
+  );
+  margin: 8px 0;
+}
+
+/* ═══════════════════════════════════════════════════
+   19. SCROLLBAR — 2026 Premium
+   ═══════════════════════════════════════════════════ */
+.holo-scrollbar::-webkit-scrollbar {
+  width: 3px;
+}
+.holo-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.holo-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 242, 255, 0.15);
+  border-radius: 2px;
+}
+.holo-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 242, 255, 0.35);
+}
+
+/* Text selection */
+::selection {
+  background: rgba(0, 242, 255, 0.25) !important;
+  color: #ffffff !important;
+}
+
+/* ═══════════════════════════════════════════════════
+   20. HOVER GLOW CASTING — Widget emits light onto map
+   ═══════════════════════════════════════════════════ */
+.hover-cast-glow {
+  position: relative;
+}
+
+.hover-cast-glow::before {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 5%;
+  right: 5%;
+  height: 40px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 242, 255, 0.08) 0%,
+    transparent 70%
+  );
+  filter: blur(12px);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hover-cast-glow:hover::before {
+  opacity: 1;
+}
+
+/* ═══════════════════════════════════════════════════
+   21. MAP OVERLAYS — Scanline + Coordinate Grid
+   ═══════════════════════════════════════════════════ */
+.map-scanline-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 400;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 242, 255, 0.015) 2px,
+    rgba(0, 242, 255, 0.015) 4px
+  );
+  mix-blend-mode: screen;
+}
+
+.map-noise-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 401;
+  pointer-events: none;
+  opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  mix-blend-mode: overlay;
+}
+
+/* Map vignette — deep tactical ambience */
+.map-tactical-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 399;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 70% 60% at 50% 50%,
+    transparent 0%,
+    rgba(5, 7, 10, 0.15) 70%,
+    rgba(5, 7, 10, 0.4) 100%
+  );
+}
+
+/* Coordinate HUD readouts on the map */
+.map-hud-readout {
+  position: absolute;
+  z-index: 402;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: rgba(0, 242, 255, 0.35);
+  text-shadow: 0 0 8px rgba(0, 242, 255, 0.15);
+  text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════════════════════
+   22. DYNAMIC FOV — Speed-based zoom feedback
+   ═══════════════════════════════════════════════════ */
+.fov-speed-1 { transform: scale(1); transition: transform 1s ease-out; }
+.fov-speed-2 { transform: scale(0.98); transition: transform 1s ease-out; }
+.fov-speed-3 { transform: scale(0.96); transition: transform 1s ease-out; }
+
+/* Panel tilt on speed — lean in effect */
+.panel-lean-active {
+  transform: perspective(800px) rotateY(1deg) !important;
+  transition: transform 0.8s ease-out;
+}
+
+.panel-lean-active-left {
+  transform: perspective(800px) rotateY(-1deg) !important;
+  transition: transform 0.8s ease-out;
+}
+
+/* ═══════════════════════════════════════════════════
+   23. PARALLAX LAYER SYSTEM — Mouse-track depth
+   ═══════════════════════════════════════════════════ */
+.parallax-layer-0 { transition: transform 0.3s ease-out; }
+.parallax-layer-1 { transition: transform 0.3s ease-out; }
+.parallax-layer-2 { transition: transform 0.3s ease-out; }
+
+/* ═══════════════════════════════════════════════════
+   24. AMBIENT VOLUMETRIC LIGHTING — 2026 Cyan themed
+   ═══════════════════════════════════════════════════ */
+.atmosphere-glow-left {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 500px;
+  height: 700px;
+  background: radial-gradient(circle at left center, rgba(0, 242, 255, 0.08) 0%, transparent 70%);
+  transform: translateY(-50%);
+  pointer-events: none;
+  filter: blur(40px);
+  z-index: 5;
+}
+
+.atmosphere-glow-right {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 500px;
+  height: 700px;
+  background: radial-gradient(circle at right center, rgba(45, 91, 255, 0.06) 0%, transparent 70%);
+  transform: translateY(-50%);
+  pointer-events: none;
+  filter: blur(40px);
+  z-index: 5;
+}
+
+/* ═══════════════════════════════════════════════════
+   25. DYNAMIC VARIABLE TYPOGRAPHY
+   ═══════════════════════════════════════════════════ */
+.dynamic-weight-low {
+  font-weight: 400;
+  font-style: normal;
+  transition: font-weight 0.3s ease, font-style 0.3s ease;
+}
+
+.dynamic-weight-mid {
+  font-weight: 600;
+  font-style: normal;
+  transition: font-weight 0.3s ease;
+}
+
+.dynamic-weight-high {
+  font-weight: 800;
+  font-style: italic;
+  transition: font-weight 0.3s ease, font-style 0.3s ease;
+}
+
+/* All-caps tracked microcopy */
+.microcopy {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--tx-text-secondary);
+}
+
+/* Leaflet overrides */
+.leaflet-container {
+  background: var(--tx-obsidian) !important;
+}
+
+/* Map tile color grading — tactical night vision */
+.map-tiles-tactical {
+  filter: saturate(1.6) contrast(1.2) brightness(0.85) hue-rotate(10deg) !important;
+  transition: filter 0.5s ease;
+}

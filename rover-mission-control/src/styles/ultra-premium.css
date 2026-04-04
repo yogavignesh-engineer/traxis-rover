@@ -1,0 +1,1161 @@
+/* ╔═══════════════════════════════════════════════════════════════════╗
+   ║  ULTRA PREMIUM — BILLION-DOLLAR DASHBOARD VISUAL SYSTEM 2026    ║
+   ║  Atmospheric Depth • Holographic Layers • Precision Typography  ║
+   ║  Scanline Grid • Ambient Particles • Living HUD Framework      ║
+   ╚═══════════════════════════════════════════════════════════════════╝ */
+
+/* ─────────────────────────── 1. ROOT TOKENS ─────────────────────────── */
+:root {
+  --ultra-gold: #FFD700;
+  --ultra-emerald: #00FFA3;
+  --ultra-arctic: #00E5FF;
+  --ultra-plasma: #7B61FF;
+  --ultra-lime: #ccff00;
+  --ultra-magenta: #ff00ff;
+  --ultra-crimson: #ff003c;
+  --ultra-surface: rgba(4, 6, 14, 0.88);
+  --ultra-surface-elevated: rgba(8, 12, 24, 0.92);
+  --ultra-border-subtle: rgba(204, 255, 0, 0.08);
+  --ultra-border-active: rgba(204, 255, 0, 0.35);
+  --ultra-glow-primary: rgba(204, 255, 0, 0.12);
+  --ultra-glow-secondary: rgba(0, 229, 255, 0.08);
+  --ultra-radius: 16px;
+  --ultra-radius-sm: 10px;
+  --ultra-blur: 32px;
+}
+
+/* ─────────────── 2. ORBITAL GRID — Full-screen animated scanline grid ─────────────── */
+.orbital-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+  opacity: 0.015;
+}
+
+.orbital-grid::before {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  background-image:
+    linear-gradient(rgba(204, 255, 0, 0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(204, 255, 0, 0.3) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: gridDrift 30s linear infinite;
+}
+
+.orbital-grid::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, transparent 30%, rgba(4, 6, 14, 0.95) 70%);
+}
+
+@keyframes gridDrift {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(60px, 60px) rotate(0.5deg); }
+}
+
+/* ─────────── 3. SCANLINE PASS — Horizontal sweeping line ─────────── */
+.scanline-pass {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.scanline-pass::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(204, 255, 0, 0.04) 20%,
+    rgba(204, 255, 0, 0.15) 50%,
+    rgba(204, 255, 0, 0.04) 80%,
+    transparent 100%
+  );
+  box-shadow: 0 0 30px 10px rgba(204, 255, 0, 0.03);
+  animation: scanSweep 8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* GPU Accelerated Y-Axis Sweep — translateY replaces top */
+@keyframes scanSweep {
+  0%   { transform: translateY(-2px); opacity: 0; }
+  5%   { opacity: 1; }
+  95%  { opacity: 1; }
+  100% { transform: translateY(calc(100vh)); opacity: 0; }
+}
+
+/* ─────────── 4. CRT CURVATURE + NOISE — Photorealistic screen effect ─────────── */
+.crt-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.015) 2px,
+    rgba(0, 0, 0, 0.015) 4px
+  );
+}
+
+/* ─── 5. ULTRA PANEL — Cinematic layered glassmorphism with extreme depth ─── */
+.ultra-panel {
+  background:
+    linear-gradient(135deg,
+      rgba(10, 14, 28, 0.92) 0%,
+      rgba(8, 12, 24, 0.94) 40%,
+      rgba(10, 16, 32, 0.92) 100%
+    );
+  backdrop-filter: blur(32px) saturate(180%) brightness(1.05);
+  -webkit-backdrop-filter: blur(32px) saturate(180%) brightness(1.05);
+  border: 1px solid rgba(204, 255, 0, 0.12);
+  border-radius: var(--ultra-radius);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.5),
+    0 4px 20px rgba(0, 0, 0, 0.5),
+    0 12px 40px rgba(0, 0, 0, 0.3),
+    0 0 40px rgba(204, 255, 0, 0.02),
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.4) inset;
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.6s ease;
+}
+
+/* Inner light gradient — simulates reflective glass — CINEMATIC SPECULAR */
+.ultra-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(204, 255, 0, 0.1) 15%,
+    rgba(204, 255, 0, 0.35) 35%,
+    rgba(255, 255, 255, 0.12) 50%,
+    rgba(204, 255, 0, 0.35) 65%,
+    rgba(204, 255, 0, 0.1) 85%,
+    transparent 100%
+  );
+  z-index: 1;
+}
+
+/* Animated shimmer sweep across panel surface — GPU Accelerated */
+.ultra-panel::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(204, 255, 0, 0.02),
+    rgba(204, 255, 0, 0.04),
+    rgba(204, 255, 0, 0.02),
+    transparent
+  );
+  animation: ultraShimmer 12s ease-in-out infinite;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* GPU Accelerated X-Axis Sweep — translateX replaces left */
+@keyframes ultraShimmer {
+  0%   { transform: translateX(-100%); }
+  50%  { transform: translateX(200%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* Elevated variant — for primary panels — CINEMATIC DEPTH */
+.ultra-panel-elevated {
+  box-shadow:
+    0 0 0 1px rgba(204, 255, 0, 0.12),
+    0 4px 12px rgba(0, 0, 0, 0.4),
+    0 8px 30px rgba(0, 0, 0, 0.3),
+    0 0 50px rgba(204, 255, 0, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    inset 0 0 30px rgba(204, 255, 0, 0.015);
+}
+
+/* Panel breathing — subtle scale pulse */
+.ultra-breathe {
+  animation: ultraBreathe 6s ease-in-out infinite;
+}
+
+@keyframes ultraBreathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.003); }
+}
+
+/* ─── 6. ULTRA HUD HEADER — Section titles with precision ─── */
+.ultra-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  margin: -1px -1px 0 -1px;
+  background: linear-gradient(90deg,
+    rgba(204, 255, 0, 0.06) 0%,
+    transparent 60%
+  );
+  border-bottom: 1px solid rgba(204, 255, 0, 0.1);
+  border-radius: var(--ultra-radius) var(--ultra-radius) 0 0;
+  position: relative;
+  z-index: 2;
+}
+
+.ultra-header-title {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: rgba(204, 255, 0, 0.9);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ultra-header-badge {
+  font-size: 7px;
+  letter-spacing: 0.15em;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.ultra-badge-live {
+  background: rgba(0, 255, 163, 0.15);
+  color: #00FFA3;
+  border: 1px solid rgba(0, 255, 163, 0.3);
+  animation: badgePulse 2s ease-in-out infinite;
+}
+
+.ultra-badge-idle {
+  background: rgba(204, 255, 0, 0.08);
+  color: rgba(204, 255, 0, 0.6);
+  border: 1px solid rgba(204, 255, 0, 0.15);
+}
+
+@keyframes badgePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 255, 163, 0.3); }
+  50% { box-shadow: 0 0 8px 2px rgba(0, 255, 163, 0.15); }
+}
+
+/* ─── 7. TACTICAL CORNER BRACKETS V2 — Animated precision frame ─── */
+.corner-bracket {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.corner-bracket::before,
+.corner-bracket::after {
+  content: '';
+  position: absolute;
+  background: var(--ultra-lime);
+  opacity: 0.25;
+  transition: opacity 0.6s ease;
+}
+
+.corner-bracket::before { width: 100%; height: 1.5px; }
+.corner-bracket::after { width: 1.5px; height: 100%; }
+
+.corner-bracket.top-left { top: 16px; left: 16px; }
+.corner-bracket.top-left::before { top: 0; left: 0; }
+.corner-bracket.top-left::after { top: 0; left: 0; }
+
+.corner-bracket.top-right { top: 16px; right: 16px; }
+.corner-bracket.top-right::before { top: 0; right: 0; }
+.corner-bracket.top-right::after { top: 0; right: 0; }
+
+.corner-bracket.bottom-left { bottom: 16px; left: 16px; }
+.corner-bracket.bottom-left::before { bottom: 0; left: 0; }
+.corner-bracket.bottom-left::after { bottom: 0; left: 0; }
+
+.corner-bracket.bottom-right { bottom: 16px; right: 16px; }
+.corner-bracket.bottom-right::before { bottom: 0; right: 0; }
+.corner-bracket.bottom-right::after { bottom: 0; right: 0; }
+
+/* Dot at corner junction — GPU composited (opacity + scale only) */
+.corner-bracket .corner-dot {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--ultra-lime);
+  box-shadow: 0 0 8px var(--ultra-lime);
+  opacity: 0.6;
+  animation: cornerDotPulse 3s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.corner-bracket.top-left .corner-dot { top: -1px; left: -1px; }
+.corner-bracket.top-right .corner-dot { top: -1px; right: -1px; }
+.corner-bracket.bottom-left .corner-dot { bottom: -1px; left: -1px; }
+.corner-bracket.bottom-right .corner-dot { bottom: -1px; right: -1px; }
+
+/* GPU Accelerated Pulse — opacity + scale replaces box-shadow */
+@keyframes cornerDotPulse {
+  0%, 100% { opacity: 0.4; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* ─── 8. TOP COMMAND BAR V2 — Floating holographic control bar ─── */
+.command-bar {
+  background:
+    linear-gradient(180deg,
+      rgba(10, 14, 28, 0.93) 0%,
+      rgba(8, 12, 24, 0.9) 100%
+    );
+  backdrop-filter: blur(36px) saturate(180%) brightness(1.04);
+  -webkit-backdrop-filter: blur(36px) saturate(180%) brightness(1.04);
+  border: 1px solid rgba(204, 255, 0, 0.12);
+  border-top: none;
+  border-radius: 0 0 20px 20px;
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.4),
+    0 8px 30px rgba(0, 0, 0, 0.25),
+    0 0 60px rgba(204, 255, 0, 0.02),
+    inset 0 -1px 0 rgba(204, 255, 0, 0.1),
+    inset 0 0 20px rgba(204, 255, 0, 0.015);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Top edge glow line */
+.command-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(204, 255, 0, 0.5),
+    transparent
+  );
+}
+
+/* Slow data stream effect across bottom — GPU Accelerated */
+.command-bar::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    transparent 20%,
+    var(--ultra-lime) 50%,
+    transparent 80%,
+    transparent 100%
+  );
+  animation: dataStream 4s linear infinite;
+  opacity: 0.3;
+  will-change: transform;
+}
+
+/* GPU Accelerated — translateX replaces background-position */
+@keyframes dataStream {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ─── 9. MODE TOGGLE PILLS — Premium segmented control ─── */
+.mode-pill-group {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  position: relative;
+}
+
+.mode-pill {
+  padding: 6px 18px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.mode-pill:hover {
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.mode-pill.active {
+  color: #050505;
+  font-weight: 800;
+  background: var(--ultra-lime);
+  box-shadow:
+    0 0 15px rgba(204, 255, 0, 0.5),
+    0 0 30px rgba(204, 255, 0, 0.25),
+    0 0 60px rgba(204, 255, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.mode-pill.active-danger {
+  background: var(--ultra-crimson);
+  color: white;
+  box-shadow:
+    0 0 20px rgba(255, 0, 60, 0.4),
+    0 0 40px rgba(255, 0, 60, 0.1);
+}
+
+/* ─── 10. MISSION BUTTON V2 — Premium action buttons ─── */
+.ultra-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  border: 1px solid;
+  border-radius: var(--ultra-radius-sm);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  overflow: hidden;
+  background: transparent;
+}
+
+.ultra-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+  transition: left 0.5s ease;
+}
+
+.ultra-btn:hover::before {
+  left: 100%;
+}
+
+.ultra-btn:active {
+  transform: scale(0.97) translateY(1px);
+}
+
+.ultra-btn-initiate {
+  border-color: rgba(204, 255, 0, 0.4);
+  color: var(--ultra-lime);
+  background: rgba(204, 255, 0, 0.06);
+}
+
+.ultra-btn-initiate:hover {
+  background: rgba(204, 255, 0, 0.12);
+  box-shadow: 0 0 30px rgba(204, 255, 0, 0.15), inset 0 0 20px rgba(204, 255, 0, 0.05);
+}
+
+.ultra-btn-abort {
+  border-color: rgba(255, 0, 60, 0.5);
+  color: var(--ultra-crimson);
+  background: rgba(255, 0, 60, 0.08);
+}
+
+.ultra-btn-abort:hover {
+  background: rgba(255, 0, 60, 0.15);
+  box-shadow: 0 0 30px rgba(255, 0, 60, 0.2);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   AWARD-WINNING E-STOP — Cinematic danger button with animated ring
+   ═══════════════════════════════════════════════════════════════════════ */
+.ultra-btn-estop {
+  color: white;
+  font-weight: 900;
+  letter-spacing: 0.3em;
+  background:
+    radial-gradient(ellipse 120% 80% at 50% 120%, rgba(255, 0, 60, 0.15), transparent 60%),
+    linear-gradient(180deg, rgba(255, 0, 60, 0.12) 0%, rgba(180, 0, 40, 0.06) 100%);
+  position: relative;
+  overflow: hidden;
+  text-shadow: 0 0 12px rgba(255, 0, 60, 0.4), 0 1px 3px rgba(0, 0, 0, 0.6);
+  /* Static shadow + border — breathing done via ::before opacity layer */
+  border: 2px solid rgba(255, 0, 60, 0.5);
+  box-shadow:
+    0 0 20px rgba(255, 0, 60, 0.12),
+    0 0 60px rgba(255, 0, 60, 0.04),
+    inset 0 1px 0 rgba(255, 100, 120, 0.08),
+    inset 0 -2px 8px rgba(255, 0, 60, 0.06);
+}
+
+/* GPU Breathing layer — opacity-only animation replaces box-shadow/border-color */
+.ultra-btn-estop::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 0, 60, 0.7);
+  box-shadow:
+    0 0 30px rgba(255, 0, 60, 0.8),
+    0 0 80px rgba(255, 0, 60, 0.08),
+    0 0 120px rgba(255, 0, 60, 0.03);
+  opacity: 0;
+  animation: estopBreath 3s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  pointer-events: none;
+  will-change: opacity;
+  z-index: 0;
+}
+
+/* Scanning danger line across E-STOP */
+.ultra-btn-estop::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(255, 0, 60, 0.06),
+    rgba(255, 60, 90, 0.12),
+    rgba(255, 0, 60, 0.06),
+    transparent
+  );
+  animation: estopScan 4s ease-in-out infinite;
+  z-index: 0;
+  will-change: transform;
+}
+
+/* GPU Accelerated — opacity-only pulse replaces box-shadow/border animation */
+@keyframes estopBreath {
+  0%, 100% { opacity: 0; }
+  50%      { opacity: 1; }
+}
+
+/* GPU Accelerated — translateX replaces left */
+@keyframes estopScan {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(260%); }
+}
+
+@keyframes estopBarPulse {
+  0%, 100% { opacity: 0.4; transform: scaleX(0.7); }
+  50%      { opacity: 1;   transform: scaleX(1); }
+}
+
+.ultra-btn-estop:hover {
+  background:
+    radial-gradient(ellipse 120% 80% at 50% 120%, rgba(255, 0, 60, 0.3), transparent 60%),
+    linear-gradient(180deg, rgba(255, 0, 60, 0.25) 0%, rgba(180, 0, 40, 0.15) 100%);
+  box-shadow:
+    0 0 40px rgba(255, 0, 60, 0.35),
+    0 0 80px rgba(255, 0, 60, 0.15),
+    0 0 120px rgba(255, 0, 60, 0.06),
+    inset 0 0 30px rgba(255, 0, 60, 0.08);
+  border-color: rgba(255, 0, 60, 0.9);
+  animation: none;
+  transform: scale(1.02);
+}
+
+.ultra-btn-estop:active {
+  transform: scale(0.96);
+  box-shadow: 0 0 60px rgba(255, 0, 60, 0.5), inset 0 0 40px rgba(255, 0, 60, 0.15);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   AWARD-WINNING RTB — Return-to-Base cinematic homing beacon button
+   ═══════════════════════════════════════════════════════════════════════ */
+.ultra-btn-rtb {
+  border: 1.5px solid rgba(0, 255, 163, 0.35);
+  color: var(--ultra-emerald);
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  background:
+    radial-gradient(ellipse 100% 80% at 50% 110%, rgba(0, 255, 163, 0.08), transparent 60%),
+    linear-gradient(180deg, rgba(0, 255, 163, 0.04) 0%, transparent 100%);
+  box-shadow:
+    0 0 15px rgba(0, 255, 163, 0.06),
+    0 0 40px rgba(0, 255, 163, 0.02),
+    inset 0 1px 0 rgba(0, 255, 163, 0.06);
+  position: relative;
+  overflow: hidden;
+  text-shadow: 0 0 10px rgba(0, 255, 163, 0.3);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Radar sweep animation inside RTB */
+.ultra-btn-rtb::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,
+    rgba(0, 255, 163, 0.06) 30deg,
+    transparent 60deg
+  );
+  transform: translate(-50%, -50%);
+  animation: rtbRadarSweep 4s linear infinite;
+  opacity: 0.6;
+}
+
+/* Top specular highlight */
+.ultra-btn-rtb::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(0, 255, 163, 0.4),
+    rgba(255, 255, 255, 0.1),
+    rgba(0, 255, 163, 0.4),
+    transparent
+  );
+}
+
+@keyframes rtbRadarSweep {
+  0%   { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.ultra-btn-rtb:hover {
+  background:
+    radial-gradient(ellipse 100% 80% at 50% 110%, rgba(0, 255, 163, 0.18), transparent 60%),
+    linear-gradient(180deg, rgba(0, 255, 163, 0.1) 0%, rgba(0, 255, 163, 0.03) 100%);
+  box-shadow:
+    0 0 25px rgba(0, 255, 163, 0.18),
+    0 0 60px rgba(0, 255, 163, 0.06),
+    0 0 100px rgba(0, 255, 163, 0.02),
+    inset 0 0 20px rgba(0, 255, 163, 0.04);
+  border-color: rgba(0, 255, 163, 0.6);
+  transform: scale(1.02);
+  text-shadow: 0 0 15px rgba(0, 255, 163, 0.5);
+}
+
+.ultra-btn-rtb:active {
+  transform: scale(0.97);
+  box-shadow: 0 0 40px rgba(0, 255, 163, 0.3), inset 0 0 30px rgba(0, 255, 163, 0.08);
+}
+
+.ultra-btn-secondary {
+  border-color: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.4);
+  background: transparent;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  padding: 8px 12px;
+}
+
+.ultra-btn-secondary:hover {
+  color: rgba(255, 255, 255, 0.7);
+  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* ─── 11. STATUS DOT — Premium connection indicator ─── */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  position: relative;
+}
+
+.status-dot::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1.5px solid;
+  animation: statusRing 3s ease-in-out infinite;
+  opacity: 0;
+}
+
+.status-dot-online {
+  background: var(--ultra-emerald);
+  box-shadow: 0 0 8px rgba(0, 255, 163, 0.7), 0 0 20px rgba(0, 255, 163, 0.3), 0 0 40px rgba(0, 255, 163, 0.1);
+}
+
+.status-dot-online::after {
+  border-color: var(--ultra-emerald);
+  animation: statusRingOnline 3s ease-in-out infinite;
+}
+
+@keyframes statusRingOnline {
+  0%, 100% { transform: scale(1); opacity: 0; }
+  50% { transform: scale(1.8); opacity: 0.4; }
+}
+
+.status-dot-offline {
+  background: var(--ultra-crimson);
+  animation: statusBlink 1s ease-in-out infinite;
+}
+
+@keyframes statusBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* ─── 12. TELEMETRY METRIC ROW — Consistent metric display ─── */
+.metric-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+}
+
+.metric-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.05);
+}
+
+.metric-value {
+  font-family: 'JetBrains Mono', 'Share Tech Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.12), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* ─── 13. PROGRESS BAR V2 — Glowing segmented bar ─── */
+.ultra-bar {
+  position: relative;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.ultra-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  /* GPU Accelerated — scaleX replaces width transitions */
+  width: 100%;
+  transform-origin: left center;
+  transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  will-change: transform;
+  position: relative;
+}
+
+.ultra-bar-fill::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: -1px;
+  width: 6px;
+  height: 8px;
+  background: inherit;
+  border-radius: 2px;
+  filter: blur(3px);
+  opacity: 0.8;
+}
+
+/* ─── 14. AMBIENT PARTICLE — Floating dot ─── */
+.ambient-particle {
+  position: fixed;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: var(--ultra-lime);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  animation: particleFloat var(--duration, 15s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes particleFloat {
+  0% {
+    transform: translate(0, 100vh) scale(0);
+    opacity: 0;
+  }
+  10% { opacity: var(--max-opacity, 0.3); transform: translate(var(--drift-x, 20px), 80vh) scale(1); }
+  90% { opacity: var(--max-opacity, 0.3); }
+  100% {
+    transform: translate(calc(var(--drift-x, 20px) * -1), -10vh) scale(0);
+    opacity: 0;
+  }
+}
+
+/* ─── 15. MAP TACTICAL OVERLAY ─── */
+.map-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 400;
+  box-shadow:
+    inset 0 0 80px 30px rgba(1, 2, 8, 0.35),
+    inset 0 0 30px 10px rgba(1, 2, 8, 0.2);
+}
+
+/* ─── 16. CROSSHAIR RETICLE ─── */
+.center-reticle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  z-index: 401;
+  pointer-events: none;
+  opacity: 0.15;
+}
+
+.center-reticle::before,
+.center-reticle::after {
+  content: '';
+  position: absolute;
+  background: var(--ultra-lime);
+}
+
+.center-reticle::before {
+  width: 1px;
+  height: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.center-reticle::after {
+  width: 100%;
+  height: 1px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* ─── 17. DATA READOUT — Fixed position telemetry labels on map ─── */
+.map-readout {
+  position: absolute;
+  z-index: 402;
+  pointer-events: none;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-family: 'JetBrains Mono', 'Share Tech Mono', monospace;
+  color: rgba(204, 255, 0, 0.25);
+  text-shadow: 0 0 10px rgba(204, 255, 0, 0.1);
+}
+
+/* ─── 18. DIVIDER ─── */
+.ultra-divider {
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(204, 255, 0, 0.06) 10%,
+    rgba(204, 255, 0, 0.18) 30%,
+    rgba(204, 255, 0, 0.18) 70%,
+    rgba(204, 255, 0, 0.06) 90%,
+    transparent 100%
+  );
+  margin: 4px 0;
+  box-shadow: 0 0 8px rgba(204, 255, 0, 0.04), 0 1px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* ─── 19. HOLOGRAPHIC INTERFERENCE — Periodic visual noise ─── */
+.holo-interference {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  mix-blend-mode: overlay;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    rgba(204, 255, 0, 0.03) 50%,
+    transparent 51%,
+    rgba(0, 229, 255, 0.02) 100%
+  );
+  background-size: 100% 4px;
+  animation: holoFlicker 15s ease-in-out infinite;
+}
+
+@keyframes holoFlicker {
+  0%, 90%, 100% { opacity: 0; }
+  92% { opacity: 1; }
+  93% { opacity: 0.3; }
+  94% { opacity: 0.8; }
+  96% { opacity: 0; }
+}
+
+/* ─── 20. PREMIUM TEXT GLOW ─── */
+.text-glow-lime {
+  text-shadow: 0 0 10px rgba(204, 255, 0, 0.3), 0 0 40px rgba(204, 255, 0, 0.1);
+}
+
+.text-glow-emerald {
+  text-shadow: 0 0 10px rgba(0, 255, 163, 0.3), 0 0 40px rgba(0, 255, 163, 0.1);
+}
+
+.text-glow-crimson {
+  text-shadow: 0 0 10px rgba(255, 0, 60, 0.3), 0 0 40px rgba(255, 0, 60, 0.1);
+}
+
+/* ─── 21. EDGE GLOW LINES — Screen perimeter accent ─── */
+.edge-glow-top {
+  position: fixed;
+  top: 0;
+  left: 5%;
+  right: 5%;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(204, 255, 0, 0.08),
+    rgba(204, 255, 0, 0.2),
+    rgba(255, 255, 255, 0.08),
+    rgba(204, 255, 0, 0.2),
+    rgba(204, 255, 0, 0.08),
+    transparent
+  );
+  z-index: 50;
+  pointer-events: none;
+  filter: blur(0.3px);
+}
+
+.edge-glow-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 5%;
+  right: 5%;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(204, 255, 0, 0.08),
+    rgba(204, 255, 0, 0.12),
+    rgba(204, 255, 0, 0.08),
+    transparent
+  );
+  z-index: 50;
+  pointer-events: none;
+}
+
+/* ─── 22. ATMOSPHERIC GRADIENT — Directional light spill ─── */
+.atmosphere-left {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  background: radial-gradient(ellipse at 0% 40%,
+    rgba(204, 255, 0, 0.02) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.atmosphere-right {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 40%;
+  height: 100%;
+  background: radial-gradient(ellipse at 100% 60%,
+    rgba(0, 229, 255, 0.015) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── 23. PREMIUM SCROLLBAR ─── */
+.ultra-panel::-webkit-scrollbar {
+  width: 3px;
+}
+.ultra-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+.ultra-panel::-webkit-scrollbar-thumb {
+  background: rgba(204, 255, 0, 0.15);
+  border-radius: 2px;
+}
+.ultra-panel::-webkit-scrollbar-thumb:hover {
+  background: rgba(204, 255, 0, 0.3);
+}
+
+/* ─── 24. PULSE RING — Animated indicator ring ─── */
+.pulse-ring {
+  position: relative;
+}
+
+.pulse-ring::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--ultra-lime);
+  opacity: 0;
+  animation: pulseRingExpand 3s ease-out infinite;
+}
+
+@keyframes pulseRingExpand {
+  0% { transform: scale(0.8); opacity: 0.6; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+/* ─── 25. MAP COORDINATE GRID OVERLAY ─── */
+.map-coord-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 399;
+  opacity: 0.04;
+  background-image:
+    linear-gradient(rgba(204, 255, 0, 0.4) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(204, 255, 0, 0.4) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+/* ─── 26. TIMESTAMP DISPLAY ─── */
+.ultra-timestamp {
+  font-family: 'JetBrains Mono', 'Share Tech Mono', monospace;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.15);
+  text-transform: uppercase;
+}
+
+/* ─── 27. DATA STREAM TICKER ─── */
+.data-ticker {
+  overflow: hidden;
+  position: relative;
+  height: 12px;
+}
+
+.data-ticker-content {
+  display: flex;
+  gap: 40px;
+  white-space: nowrap;
+  animation: tickerScroll 30s linear infinite;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  color: rgba(204, 255, 0, 0.2);
+  letter-spacing: 0.15em;
+}
+
+@keyframes tickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ─── 28. GLASS MORPHISM ENHANCED (for floating cards) ─── */
+.ultra-glass-card {
+  background: rgba(8, 12, 24, 0.6);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(204, 255, 0, 0.06);
+  border-radius: var(--ultra-radius-sm);
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.ultra-glass-card:hover {
+  border-color: rgba(204, 255, 0, 0.15);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 20px rgba(204, 255, 0, 0.04);
+}
+
+/* ─── 29. BUTTON RIPPLE EFFECT ─── */
+.ultra-btn-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.ultra-btn-ripple::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+}
+
+.ultra-btn-ripple:active::after {
+  width: 300px;
+  height: 300px;
+}
+
+/* ─── 30. MICRO-INTERACTION: Focus glow ─── */
+.ultra-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(204, 255, 0, 0.4), 0 0 20px rgba(204, 255, 0, 0.1);
+}
+
+/* ─── 31. STATUS BAR WITH ACTIVITY INDICATOR ─── */
+.ultra-status-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.ultra-status-indicator {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  animation: ultraStatusPulse 2s ease-in-out infinite;
+}
+
+@keyframes ultraStatusPulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+/* ─── 32. LOADING SHIMMER ─── */
+.ultra-shimmer {
+  background: linear-gradient(90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.03) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmerSlide 2s ease-in-out infinite;
+}
+
+@keyframes shimmerSlide {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}

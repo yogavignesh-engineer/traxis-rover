@@ -1,0 +1,53 @@
+{
+  "name": "TRAXIS Rover Control",
+  "short_name": "TRAXIS",
+  "description": "Elite rover mission control — GPS nav, CV object detection, swarm simulation, weather-aware planning, real-time telemetry, and 3D digital twin",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#030508",
+  "theme_color": "#ccff00",
+  "orientation": "any",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "robotics",
+    "navigation",
+    "utilities",
+    "productivity"
+  ],
+  "shortcuts": [
+    {
+      "name": "Manual Control",
+      "url": "/?mode=manual",
+      "description": "Drive the rover with joystick controls"
+    },
+    {
+      "name": "Auto Mission",
+      "url": "/?mode=auto",
+      "description": "Start autonomous waypoint navigation"
+    },
+    {
+      "name": "Analytics",
+      "url": "/?view=analytics",
+      "description": "View mission analytics and telemetry"
+    }
+  ],
+  "screenshots": [],
+  "related_applications": [],
+  "scope": "/",
+  "lang": "en-US",
+  "dir": "ltr"
+}

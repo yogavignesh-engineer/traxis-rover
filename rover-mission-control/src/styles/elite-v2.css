@@ -1,0 +1,477 @@
+/* ============================================================
+   ELITE V2 — AWARD-WINNING VISUAL OVERHAUL 2026
+   Dopamine Colors • Glassmorphism 2.0 • Glitch HUD • Kinetic
+   ============================================================ */
+
+/* ═══════════════════════════════════════
+   1. DOPAMINE COLOR PALETTE (2026 Agency)
+   Electric Lime #ccff00 + Vivid Magenta #ff00ff on #050505
+   ═══════════════════════════════════════ */
+
+:root {
+  --lime: #ccff00;
+  --magenta: #ff00ff;
+  --crimson: #ff003c;
+  --bg-void: #020308;
+  --bg-panel: rgba(3, 3, 8, 0.82);
+  --glass-border: rgba(204, 255, 0, 0.12);
+  --glass-glow: rgba(204, 255, 0, 0.04);
+}
+
+/* ═══════════════════════════════════════
+   2. GLASSMORPHISM 2.0 — Frosted Glass + Heartbeat Glow
+   ═══════════════════════════════════════ */
+
+.glass-v2 {
+  background: linear-gradient(
+    135deg,
+    rgba(3, 4, 10, 0.82) 0%,
+    rgba(8, 10, 20, 0.9) 50%,
+    rgba(3, 4, 10, 0.82) 100%
+  );
+  backdrop-filter: blur(36px) saturate(180%) brightness(1.02) contrast(1.05);
+  -webkit-backdrop-filter: blur(36px) saturate(180%) brightness(1.02) contrast(1.05);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.8),
+    0 12px 48px rgba(0, 0, 0, 0.6),
+    0 0 1px rgba(204, 255, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+  transition: box-shadow 0.6s ease, border-color 0.6s ease;
+}
+
+/* Heartbeat glow border — GPU accelerated via opacity-only ::before layer */
+.glass-v2-heartbeat {
+  position: relative;
+  /* Static base shadow — no animation on this element */
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.7),
+    0 0 8px rgba(204, 255, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  border-color: rgba(204, 255, 0, 0.15);
+}
+
+/* Breathing glow layer — only opacity is animated (GPU composited) */
+.glass-v2-heartbeat::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid rgba(204, 255, 0, 0.35);
+  box-shadow:
+    0 0 20px rgba(204, 255, 0, 0.25),
+    0 0 40px rgba(204, 255, 0, 0.08);
+  opacity: 0;
+  animation: heartbeatGlow 3s ease-in-out infinite;
+  pointer-events: none;
+  will-change: opacity;
+  z-index: -1;
+}
+
+@keyframes heartbeatGlow {
+  0%, 100% { opacity: 0; }
+  25%      { opacity: 1; }
+  30%      { opacity: 0.3; }
+  55%      { opacity: 0.8; }
+  60%      { opacity: 0; }
+}
+
+/* ═══════════════════════════════════════
+   3. DANGER RED GLITCH HUD — System Under Stress
+   Triggers when obstacleDist < 50
+   ═══════════════════════════════════════ */
+
+/* Full-screen crimson vignette overlay */
+.danger-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9000;
+  box-shadow: inset 0 0 200px rgba(255, 0, 60, 0.6),
+              inset 0 0 80px rgba(255, 0, 60, 0.3);
+  animation: dangerVignettePulse 0.3s ease-in-out infinite alternate;
+}
+
+@keyframes dangerVignettePulse {
+  0% {
+    box-shadow: inset 0 0 150px rgba(255, 0, 60, 0.4),
+                inset 0 0 60px rgba(255, 0, 60, 0.2);
+  }
+  100% {
+    box-shadow: inset 0 0 250px rgba(255, 0, 60, 0.7),
+                inset 0 0 100px rgba(255, 0, 60, 0.4);
+  }
+}
+
+/* Chromatic aberration glitch on text */
+.glitch-text {
+  position: relative;
+  animation: glitchShake 0.15s linear infinite;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.glitch-text::before {
+  color: var(--lime);
+  animation: glitchClip1 0.3s linear infinite alternate-reverse;
+  clip-path: inset(0 0 65% 0);
+  transform: translate(-3px, -2px);
+  opacity: 0.8;
+}
+
+.glitch-text::after {
+  color: var(--magenta);
+  animation: glitchClip2 0.25s linear infinite alternate;
+  clip-path: inset(60% 0 0 0);
+  transform: translate(3px, 2px);
+  opacity: 0.8;
+}
+
+@keyframes glitchShake {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 1px); }
+  40% { transform: translate(2px, -1px); }
+  60% { transform: translate(-1px, 2px); }
+  80% { transform: translate(1px, -2px); }
+  100% { transform: translate(0); }
+}
+
+@keyframes glitchClip1 {
+  0% { clip-path: inset(0 0 80% 0); }
+  25% { clip-path: inset(10% 0 60% 0); }
+  50% { clip-path: inset(30% 0 40% 0); }
+  75% { clip-path: inset(50% 0 20% 0); }
+  100% { clip-path: inset(20% 0 50% 0); }
+}
+
+@keyframes glitchClip2 {
+  0% { clip-path: inset(60% 0 0 0); }
+  25% { clip-path: inset(40% 0 10% 0); }
+  50% { clip-path: inset(50% 0 20% 0); }
+  75% { clip-path: inset(70% 0 5% 0); }
+  100% { clip-path: inset(55% 0 15% 0); }
+}
+
+/* Panel flicker during danger */
+.danger-flicker {
+  animation: panelFlicker 0.2s ease-in-out infinite;
+}
+
+@keyframes panelFlicker {
+  0%, 100% { opacity: 1; }
+  10% { opacity: 0.85; }
+  30% { opacity: 0.95; }
+  50% { opacity: 0.8; }
+  70% { opacity: 0.92; }
+  90% { opacity: 0.88; }
+}
+
+/* Horizontal scan-tear glitch lines */
+.glitch-scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9001;
+  overflow: hidden;
+}
+
+.glitch-scanlines::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 0, 60, 0.6);
+  animation: glitchScanMove 0.08s linear infinite;
+  box-shadow: 0 0 15px rgba(255, 0, 60, 0.8);
+}
+
+@keyframes glitchScanMove {
+  0% { top: 0%; }
+  100% { top: 100%; }
+}
+
+/* ═══════════════════════════════════════
+   4. KINETIC TYPOGRAPHY — Numbers Feel Alive
+   ═══════════════════════════════════════ */
+
+.kinetic-number {
+  display: inline-block;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+              color 0.3s ease;
+}
+
+.kinetic-number.growing {
+  transform: scale(1.15);
+  color: var(--lime);
+}
+
+.kinetic-number.shrinking {
+  transform: scale(0.88);
+  color: var(--magenta);
+}
+
+/* Mechanical odometer slot effect */
+.odometer-slot {
+  display: inline-block;
+  overflow: hidden;
+  height: 1.2em;
+  vertical-align: bottom;
+}
+
+.odometer-digit {
+  display: inline-block;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ═══════════════════════════════════════
+   5. MAGNETIC CURSOR — Intelligent Snapping
+   ═══════════════════════════════════════ */
+
+.magnetic-target {
+  position: relative;
+  transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.magnetic-target::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  pointer-events: none;
+}
+
+.magnetic-target:hover::after {
+  border-color: var(--lime);
+  inset: -12px;
+  box-shadow: 0 0 15px rgba(204, 255, 0, 0.3);
+  animation: magneticRing 1.5s ease-in-out infinite;
+}
+
+@keyframes magneticRing {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.7; }
+}
+
+/* Concentric circle snap animation */
+.snap-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--lime);
+  pointer-events: none;
+  animation: snapExpand 0.6s ease-out forwards;
+}
+
+@keyframes snapExpand {
+  0% { transform: scale(0.5); opacity: 1; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+/* ═══════════════════════════════════════
+   6. GHOST MODE — Predictive Path Preview
+   ═══════════════════════════════════════ */
+
+.ghost-rover {
+  opacity: 0.5;
+  filter: blur(0.5px);
+  mix-blend-mode: screen;
+  animation: ghostFloat 2s ease-in-out infinite;
+}
+
+@keyframes ghostFloat {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50% { transform: translateY(-3px); opacity: 0.7; }
+}
+
+.ghost-path {
+  stroke-dasharray: 8, 8;
+  animation: ghostDash 1s linear infinite;
+  opacity: 0.4;
+}
+
+@keyframes ghostDash {
+  0% { stroke-dashoffset: 16; }
+  100% { stroke-dashoffset: 0; }
+}
+
+/* Ghost split decision paths */
+.ghost-path-a {
+  stroke: var(--lime);
+  stroke-dasharray: 6, 10;
+  animation: ghostDash 0.8s linear infinite;
+  opacity: 0.6;
+}
+
+.ghost-path-b {
+  stroke: var(--magenta);
+  stroke-dasharray: 6, 10;
+  animation: ghostDash 1.2s linear infinite;
+  opacity: 0.6;
+}
+
+/* ═══════════════════════════════════════
+   7. BOOT TERMINAL — System Boot Sequence
+   ═══════════════════════════════════════ */
+
+.boot-terminal {
+  font-family: 'Share Tech Mono', 'JetBrains Mono', monospace;
+  background: #000;
+  color: var(--lime);
+  overflow: hidden;
+}
+
+.boot-line {
+  opacity: 0;
+  animation: bootLineReveal 0.05s ease-out forwards;
+  white-space: pre;
+}
+
+@keyframes bootLineReveal {
+  0% { opacity: 0; transform: translateX(-5px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+.boot-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1.2em;
+  background: var(--lime);
+  animation: bootBlink 0.5s step-end infinite;
+  vertical-align: bottom;
+  margin-left: 2px;
+}
+
+@keyframes bootBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ═══════════════════════════════════════
+   8. SIGNAL STRENGTH HEATMAP OVERLAY
+   ═══════════════════════════════════════ */
+
+.signal-heatmap-dot {
+  border-radius: 50%;
+  filter: blur(12px);
+  opacity: 0.4;
+  pointer-events: none;
+  animation: heatmapPulse 3s ease-in-out infinite;
+}
+
+@keyframes heatmapPulse {
+  0%, 100% { transform: scale(1); opacity: 0.3; }
+  50% { transform: scale(1.15); opacity: 0.5; }
+}
+
+/* ═══════════════════════════════════════
+   9. LIDAR POINT CLOUD STYLING
+   ═══════════════════════════════════════ */
+
+.lidar-canvas-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  mix-blend-mode: screen;
+}
+
+/* ═══════════════════════════════════════
+   10. HAPTIC BUTTON FEEDBACK — Heavy Click
+   ═══════════════════════════════════════ */
+
+.heavy-click {
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.heavy-click:active {
+  transform: scale(0.94) translateY(2px);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.8),
+    inset 0 2px 4px rgba(0, 0, 0, 0.5) !important;
+  filter: brightness(0.85);
+}
+
+/* ═══════════════════════════════════════
+   11. HEALTH DIAGNOSTICS PANEL
+   ═══════════════════════════════════════ */
+
+.health-bar {
+  position: relative;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.health-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  /* GPU Accelerated — scaleX replaces width */
+  width: 100%;
+  transform-origin: left center;
+  transition: transform 1s cubic-bezier(0.23, 1, 0.32, 1);
+  will-change: transform;
+  position: relative;
+}
+
+.health-bar-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 20px;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4));
+  animation: healthShine 2s ease-in-out infinite;
+}
+
+@keyframes healthShine {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* ═══════════════════════════════════════
+   12. BENTO GRID DRAG & DROP
+   ═══════════════════════════════════════ */
+
+.bento-tile {
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1),
+              box-shadow 0.3s ease;
+  cursor: grab;
+}
+
+.bento-tile:active {
+  cursor: grabbing;
+  transform: scale(1.03);
+  box-shadow: 0 0 30px rgba(204, 255, 0, 0.2),
+              0 20px 60px rgba(0, 0, 0, 0.5);
+  z-index: 100;
+}
+
+.bento-tile.dragging {
+  opacity: 0.8;
+  transform: scale(1.05) rotate(1deg);
+}
+
+.bento-slot-highlight {
+  border: 2px dashed var(--lime);
+  background: rgba(204, 255, 0, 0.05);
+  border-radius: 12px;
+  animation: slotPulse 1s ease-in-out infinite;
+}
+
+@keyframes slotPulse {
+  0%, 100% { border-color: rgba(204, 255, 0, 0.3); }
+  50% { border-color: rgba(204, 255, 0, 0.8); }
+}

@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+
+  <!-- PWA Meta Tags -->
+  <meta name="theme-color" content="#0891b2" />
+  <meta name="description"
+    content="Control your rover from anywhere — GPS navigation, manual drive, obstacle detection" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <!-- iOS PWA: full-screen standalone mode -->
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TRAXIS" />
+  <!-- Prevent phone number detection -->
+  <meta name="format-detection" content="telephone=no" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="TRAXIS — Autonomous Rover Platform" />
+  <meta property="og:description" content="Advanced autonomous navigation system" />
+  <meta property="og:type" content="website" />
+
+  <title>🚀 TRAXIS</title>
+
+  <!-- Google Fonts — preconnect with proper crossorigin for CORS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Preconnect to tile server for map -->
+  <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+  <style>
+    /* Global Cyberpunk Theme Variables */
+    :root {
+      --color-primary: #00f0ff;
+      --color-secondary: #a855f7;
+      --color-accent: #ff00ff;
+      --color-success: #00ff88;
+      --color-warning: #ffaa00;
+      --color-danger: #ff0055;
+      --color-bg: #050510;
+      --color-bg-secondary: #0a0a1a;
+      --color-text: #ffffff;
+    }
+
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #0a0a1a 0%, #050510 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      font-family: 'JetBrains Mono', monospace;
+      padding: 20px;
+    }
+
+    #loading-screen.hidden {
+      opacity: 0;
+      transform: scale(1.05);
+      pointer-events: none;
+    }
+
+    /* Device Visibility Toggles */
+    .loader-mobile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .loader-desktop {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .loader-mobile {
+        display: none !important;
+      }
+
+      .loader-desktop {
+        display: block !important;
+      }
+    }
+
+    /* DESKTOP LOADER */
+    .loader-desktop .spinner {
+      width: 50px;
+      height: 50px;
+      border: 4px solid rgba(0, 240, 255, 0.1);
+      border-top-color: #00f0ff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* MOBILE LOADER */
+
+    .loader-container {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 40px;
+    }
+
+    .ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 2px solid transparent;
+    }
+
+    .ring-1 {
+      width: 100%;
+      height: 100%;
+      border-top-color: #00f0ff;
+      border-right-color: rgba(0, 240, 255, 0.3);
+      animation: spin-forward 2s linear infinite;
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+    }
+
+    .ring-2 {
+      width: 80%;
+      height: 80%;
+      border-bottom-color: #a855f7;
+      border-left-color: rgba(168, 85, 247, 0.3);
+      animation: spin-reverse 1.5s linear infinite;
+    }
+
+    .ring-3 {
+      width: 60%;
+      height: 60%;
+      border-top-color: #ff00ff;
+      animation: spin-forward 3s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+    }
+
+    .core-logo {
+      width: 40px;
+      height: 40px;
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid rgba(0, 240, 255, 0.5);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #00f0ff;
+      font-weight: bold;
+      font-size: 20px;
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.4), inset 0 0 10px rgba(0, 240, 255, 0.2);
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+
+    .loader-text-group {
+      text-align: center;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .loader-title {
+      color: #fff;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      margin-bottom: 8px;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .loader-title span {
+      color: #00f0ff;
+      text-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
+    }
+
+    .loader-subtitle {
+      color: #a855f7;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-bottom: 30px;
+      animation: blink 1.5s infinite;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 15px;
+    }
+
+    .progress-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      background: linear-gradient(90deg, #00f0ff, #a855f7, #ff00ff);
+      width: 0%;
+      border-radius: 4px;
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+      transition: width 0.1s linear;
+    }
+
+    .boot-sequence {
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 9px;
+      text-align: left;
+      height: 40px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .boot-line {
+      opacity: 0;
+      transform: translateY(10px);
+      animation: slide-up-fade 0.3s forwards;
+    }
+
+    @keyframes spin-forward {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes spin-reverse {
+      0% {
+        transform: rotate(360deg);
+      }
+
+      100% {
+        transform: rotate(0deg);
+      }
+    }
+
+    @keyframes pulse-glow {
+
+      0%,
+      100% {
+        box-shadow: 0 0 15px rgba(0, 240, 255, 0.4), inset 0 0 10px rgba(0, 240, 255, 0.2);
+        transform: scale(1);
+      }
+
+      50% {
+        box-shadow: 0 0 25px rgba(0, 240, 255, 0.6), inset 0 0 15px rgba(0, 240, 255, 0.4);
+        transform: scale(1.05);
+      }
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.3;
+      }
+    }
+
+    @keyframes slide-up-fade {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Scanline Effect */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(to bottom,
+          transparent 50%,
+          rgba(0, 240, 255, 0.02) 50%);
+      background-size: 100% 4px;
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0.3;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="loading-screen">
+
+    <!-- DESKTOP SPINNER -->
+    <div class="loader-desktop">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- MOBILE CYBERPUNK BOOT -->
+    <div class="loader-mobile">
+      <div class="loader-container">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-3"></div>
+        <div class="core-logo">M</div>
+      </div>
+
+      <div class="loader-text-group">
+        <div class="loader-title">MECH<span>PATH</span></div>
+        <div class="loader-subtitle">SYSTEM INITIALIZATION</div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="boot-progress"></div>
+        </div>
+
+        <div class="boot-sequence" id="boot-text">
+          <div class="boot-line" style="animation-delay: 0.1s">> ESTABLISHING UPLINK...</div>
+          <div class="boot-line" style="animation-delay: 0.3s" id="boot-line-none">&nbsp;</div>
+          <div class="boot-line" style="animation-delay: 0.4s" id="boot-line-2">> MOUNTING CORE MODULES...</div>
+          <div class="boot-line" style="animation-delay: 0.7s" id="boot-line-3">> CALIBRATING SENSORS...</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+
+  <!-- PWA Service Worker Registration (PRODUCTION ONLY) -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      // 🛡️ FIX: Don't register SW in dev mode — skipWaiting + clients.claim
+      // intercepts Vite HMR requests and causes stale-cache full page reloads
+      const isDev = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+      if (!isDev) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => { });
+        });
+      } else {
+        // Unregister any lingering dev SW to prevent cached interference
+        navigator.serviceWorker.getRegistrations().then(regs => {
+          regs.forEach(r => r.unregister());
+        });
+      }
+    }
+
+    // Custom boot sequence animation
+    window.addEventListener('DOMContentLoaded', () => {
+      const progressFill = document.getElementById('boot-progress');
+      const bootLine2 = document.getElementById('boot-line-2');
+      const bootLine3 = document.getElementById('boot-line-3');
+      const bootLineNone = document.getElementById('boot-line-none');
+
+      let p = 0;
+      const interval = setInterval(() => {
+        p += Math.random() * 20;
+        if (p > 100) p = 100;
+        if (progressFill) progressFill.style.width = p + '%';
+
+        if (p > 30 && bootLineNone) bootLineNone.style.display = 'none';
+        if (p > 30 && bootLine2) bootLine2.innerHTML = '<span style="color:#00ff88">✓ MODULES MOUNTED</span>';
+        if (p > 80 && bootLine3) bootLine3.innerHTML = '<span style="color:#00f0ff">✓ SENSORS ONLINE</span>';
+
+        if (p >= 100) clearInterval(interval);
+      }, 100);
+
+      // Hide loading screen fast — React mounts CinematicLoader eagerly now
+      // ⚡ PERF: Reduced from 800ms → 50ms to let React paint ASAP  
+      setTimeout(() => {
+        const loader = document.getElementById('loading-screen');
+        if (loader) loader.classList.add('hidden');
+      }, 50);
+    });
+  </script>
+</body>
+
+</html>

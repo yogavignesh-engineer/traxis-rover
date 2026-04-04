@@ -1,0 +1,1097 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syncopate:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+@import "tailwindcss";
+
+/* Base styles flattened to avoid Vite/@apply nested errors */
+body {
+  background-color: #030305;
+  color: #E0E0E0;
+  font-family: 'Rajdhani', sans-serif;
+  overflow: hidden;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+ * 2026 ELITE OLED — AWARD-WINNING DESIGN SYSTEM
+ * Deep Space OLED + Phosphor Neon + Atmospheric Depth
+ * Tier-1: Zero-flicker, OLED-optimized, WCAG AA compliant
+ * ═══════════════════════════════════════════════════════════════════ */
+:root {
+  /* ─── OLED Pure Black Core ─── */
+  --space-black: #030305;
+  --deep-void: #040408;
+  --cosmic-bg: #050510;
+  --panel-bg: rgba(8, 8, 14, 0.72);
+  --panel-bg-solid: #08080E;
+  --panel-border: rgba(0, 255, 65, 0.12);
+  --panel-border-hover: rgba(0, 255, 65, 0.35);
+
+  /* ─── Phosphor Green — Primary Signal ─── */
+  --radar-green: #00FF41;
+  --radar-green-dim: #00CC33;
+  --radar-green-glow: rgba(0, 255, 65, 0.45);
+  --radar-green-subtle: rgba(0, 255, 65, 0.06);
+  --radar-green-ambient: rgba(0, 255, 65, 0.03);
+
+  /* ─── Deep Cyan — Navigation / GPS ─── */
+  --traxis-cyan: #00E5FF;
+  --traxis-cyan-dim: #00B8CC;
+  --traxis-cyan-glow: rgba(0, 229, 255, 0.4);
+  --traxis-cyan-subtle: rgba(0, 229, 255, 0.06);
+  --traxis-cyan-ambient: rgba(0, 229, 255, 0.025);
+
+  /* ─── Tactical Red — Threat / Danger ─── */
+  --threat-red: #FF2A2A;
+  --threat-red-dim: #CC2222;
+  --threat-red-glow: rgba(255, 42, 42, 0.55);
+  --threat-red-subtle: rgba(255, 42, 42, 0.08);
+
+  /* ─── Amber Warning ─── */
+  --warn-amber: #FFB800;
+  --warn-amber-glow: rgba(255, 184, 0, 0.4);
+
+  /* ─── Deep Purple — AI / Neural ─── */
+  --neural-purple: #7B61FF;
+  --neural-purple-glow: rgba(123, 97, 255, 0.4);
+
+  /* ─── Gold Accent — Achievement / Highlight ─── */
+  --gold-accent: #FFD700;
+  --gold-glow: rgba(255, 215, 0, 0.4);
+
+  /* ─── UI Chrome ─── */
+  --text-main: #E8E8EE;
+  --text-muted: #707088;
+  --text-dim: #404055;
+  --text-dimmer: #2A2A3A;
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --border-active: rgba(0, 255, 65, 0.2);
+
+  /* ─── Spatial Depth ─── */
+  --depth-1: 0 2px 8px rgba(0, 0, 0, 0.6);
+  --depth-2: 0 4px 16px rgba(0, 0, 0, 0.7);
+  --depth-3: 0 8px 32px rgba(0, 0, 0, 0.8);
+  --depth-glow: 0 0 30px rgba(0, 255, 65, 0.06);
+
+  /* ─── Fonts ─── */
+  --font-display: 'Orbitron', 'Rajdhani', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Share Tech Mono', monospace;
+  --font-body: 'Rajdhani', 'Space Mono', sans-serif;
+  --font-syncopate: 'Syncopate', 'Orbitron', sans-serif;
+
+  /* ─── Spacing & Radius ─── */
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --spacing-unit: 4px;
+}
+
+/* ─── ELITE HUD LAYERS ─────────────────────────────────────────────────── */
+.hud-scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%,
+    rgba(0, 0, 0, 0.1) 50%
+  );
+  background-size: 100% 4px;
+  animation: scanline-move 20s linear infinite;
+  opacity: 0.15;
+}
+
+.hud-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 51;
+  background: radial-gradient(
+    circle at center,
+    transparent 40%,
+    rgba(0, 20, 30, 0.2) 70%,
+    rgba(0, 10, 20, 0.8) 100%
+  );
+  box-shadow: inset 0 0 150px rgba(0, 255, 255, 0.05);
+}
+
+@keyframes scanline-move {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 100%; }
+}
+
+/* ─── IRIS SHATTER TRANSITION ─────────────────────────────────────────── */
+.iris-panel {
+  position: absolute;
+  background: #030712;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+/* ───────────────────────────────────────────────────────────────────────── */
+:root {
+  --traxis-cyan: #06b6d4;
+  --traxis-emerald: #10b981;
+  --traxis-crimson: #ef4444;
+  --traxis-gold: #f59e0b;
+}
+
+/* Invisible scrollbar — scroll with mousewheel, no ugly bar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  /* IE/Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: 'Orbitron', sans-serif;
+}
+
+.font-numbers {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* 🗡️ 2026 Mechanical Cut-Corners (Sci-Fi Panels) */
+.clip-chamfer {
+  clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+}
+
+.clip-chamfer-reverse {
+  clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 15px 100%, 0 calc(100% - 15px));
+}
+
+.clip-button {
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+/* 🌌 Ultra-Premium Glassmorphism */
+.military-glass {
+  background: linear-gradient(135deg, rgba(6, 11, 20, 0.85) 0%, rgba(2, 5, 10, 0.95) 100%);
+  backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(0, 240, 255, 0.15);
+  box-shadow:
+    0 8px 32px 0 rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+.glass-panel-elite {
+  background: rgba(8, 17, 30, 0.5);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 🧊 2026 Thick-Glass Neubrutalism */
+.thick-glass-neubrutalism {
+  background: linear-gradient(
+    135deg, 
+    rgba(15, 23, 42, 0.9) 0%, 
+    rgba(2, 6, 23, 0.98) 100%
+  );
+  backdrop-filter: blur(40px) saturate(200%);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  box-shadow: 
+    0 20px 50px rgba(0, 0, 0, 0.8),
+    inset 0 0 20px rgba(0, 240, 255, 0.05),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  position: relative;
+}
+
+.thick-glass-neubrutalism::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.4), transparent);
+}
+
+.thick-glass-neubrutalism::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.inner-glow-cyan {
+  box-shadow: inset 0 0 15px rgba(0, 240, 255, 0.2);
+}
+
+.inner-glow-crimson {
+  box-shadow: inset 0 0 15px rgba(239, 68, 68, 0.2);
+}
+
+/* ── EDGE GLOW SYSTEM ── */
+.dashboard-edge-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  box-shadow: inset 0 0 100px rgba(0, 240, 255, 0);
+  transition: box-shadow 1s ease;
+}
+
+.edge-glow-active-cyan {
+  box-shadow: inset 0 0 150px rgba(0, 240, 255, 0.15);
+  animation: edge-pulse-cyan 4s infinite alternate ease-in-out;
+}
+
+.edge-glow-active-red {
+  box-shadow: inset 0 0 200px rgba(255, 0, 60, 0.3);
+  animation: edge-pulse-red 1s infinite alternate ease-in-out;
+}
+
+@keyframes edge-pulse-cyan {
+  0% { box-shadow: inset 0 0 100px rgba(0, 240, 255, 0.1); }
+  100% { box-shadow: inset 0 0 150px rgba(0, 240, 255, 0.25); }
+}
+
+@keyframes edge-pulse-red {
+  0% { box-shadow: inset 0 0 150px rgba(255, 0, 60, 0.2); }
+  100% { box-shadow: inset 0 0 250px rgba(255, 0, 60, 0.5); }
+}
+
+.glass-panel-elite::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  pointer-events: none;
+}
+
+.tactical-border {
+  position: relative;
+}
+
+.tactical-border::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 10px; height: 10px;
+  border-top: 2px solid var(--traxis-cyan);
+  border-left: 2px solid var(--traxis-cyan);
+}
+
+.tactical-border::after {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 10px; height: 10px;
+  border-bottom: 2px solid var(--traxis-cyan);
+  border-right: 2px solid var(--traxis-cyan);
+}
+
+.glass-panel-elite::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(130deg, rgba(255,255,255,0.05) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+
+/* ⚡ CRT Scanline Overlay */
+.scanlines {
+  pointer-events: none;
+  z-index: 50;
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 150px rgba(0, 0, 0, 0.9);
+  /* Deep vignette edge shadow */
+}
+
+.scanlines::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  background-size: 100% 4px, 6px 100%;
+  pointer-events: none;
+  animation: scanlineScroll 10s linear infinite;
+}
+
+@keyframes scanlineScroll {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 0 100%, 0 0; }
+}
+
+.hologram-flicker {
+  animation: hologramFlicker 4s ease-in-out infinite;
+}
+
+@keyframes hologramFlicker {
+  0% { opacity: 0.95; filter: brightness(1); }
+  2% { opacity: 0.8; filter: brightness(1.2); }
+  4% { opacity: 0.95; filter: brightness(1); }
+  70% { opacity: 0.95; filter: brightness(1); }
+  72% { opacity: 0.7; filter: brightness(1.4); }
+  74% { opacity: 0.95; filter: brightness(1); }
+  100% { opacity: 0.95; filter: brightness(1); }
+}
+
+
+/* Custom map dark mode override */
+.leaflet-container {
+  background: transparent !important;
+  /* Let the tactical grid show through where tiles don't load */
+}
+
+/* 🔳 TACTICAL HEX GRID */
+.tactical-grid {
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 20.5V18H0v-2h20v-2H0v-2h20v-2H0V8h20V6H0V4h20V2H0V0h22v2h20v2H22v2h20v2H22v2h20v2H22v2h20v2H22v2h20v2H22v2h20v2H22v2h20v2H22v2h20v2H22v2h20v2H22v2h20v2H22v2h20v2H22v2h20v2H22v2h20v2H22v2h20v2H22v2h20v2H22v2h20v2H22v2h20v2H22v2h20v2H22v2h20v2h-2v-2H20v-2h20v-2H20v-2h20v-2H20v-2h20v-2H20v-2h20v-2H20v-2h20v-2H20v-2h20v-2H20v-2h20v-2H20v-2h20v-2H20v-2h20v-2H20v-2h20v-2H20v-2h20v-2H20v-2h20v-2H20v-2h20v-2H20v-2h20v-2H20v-2h20v-2H20V0H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0v2h20v2H0zm0 0' fill='%2300f0ff' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+  background-size: 40px 40px;
+}
+
+/* 🌊 TACTICAL PATH OVERHAUL (3-Layer Fiber Optic Effect) */
+
+/* Layer 2: The glowing neon track */
+.path-glow-base {
+  filter: drop-shadow(0px 0px 8px rgba(0, 229, 255, 0.5));
+}
+
+/* Layer 3: The high-speed energy pulse */
+.animate-energy-pulse {
+  /* Creates a short bright beam (15px) with a long invisible tail (85px) */
+  stroke-dasharray: 15, 85;
+  /* Makes the beam travel at high speed */
+  animation: energyDrive 1.2s linear infinite;
+  /* Intense white-hot glow on the moving pulse */
+  filter: drop-shadow(0px 0px 8px #ffffff) drop-shadow(0px 0px 15px #00E5FF);
+}
+
+@keyframes energyDrive {
+  0% {
+    stroke-dashoffset: 100;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* 🚨 Visceral Glitch Feedback */
+.video-glitch {
+  animation: chromaticGlitch 0.2s linear infinite;
+  position: relative;
+}
+
+@keyframes chromaticGlitch {
+  0% {
+    transform: translate(0);
+    filter: drop-shadow(0 0 0 transparent);
+  }
+
+  20% {
+    transform: translate(-2px, 1px);
+    filter: drop-shadow(4px 0px 0px rgba(255, 0, 255, 0.8)) drop-shadow(-4px 0px 0px rgba(204, 255, 0, 0.8));
+  }
+
+  40% {
+    transform: translate(2px, -1px);
+    filter: drop-shadow(-4px 0px 0px rgba(255, 0, 255, 0.8)) drop-shadow(4px 0px 0px rgba(204, 255, 0, 0.8));
+  }
+
+  60% {
+    transform: translate(-1px, 2px);
+    filter: drop-shadow(2px 0px 0px rgba(255, 0, 255, 0.8)) drop-shadow(-2px 0px 0px rgba(204, 255, 0, 0.8));
+  }
+
+  80% {
+    transform: translate(1px, -2px);
+    filter: drop-shadow(-2px 0px 0px rgba(255, 0, 255, 0.8)) drop-shadow(2px 0px 0px rgba(204, 255, 0, 0.8));
+  }
+
+  100% {
+    transform: translate(0);
+    filter: drop-shadow(0 0 0 transparent);
+  }
+}
+
+/* ==================================================== */
+/* 🚀 BILLIONAIRE-TIER OVERHAUL - PHASE 1 & 2 (FRAMES) */
+/* ==================================================== */
+
+.atmospheric-glow-left {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 600px;
+  height: 800px;
+  background: radial-gradient(circle at left center, rgba(0, 229, 255, 0.12) 0%, rgba(0, 229, 255, 0) 70%);
+  transform: translateY(-50%);
+  z-index: 5;
+  pointer-events: none;
+  filter: blur(40px);
+}
+
+.atmospheric-glow-right {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 600px;
+  height: 800px;
+  background: radial-gradient(circle at right center, rgba(0, 229, 255, 0.12) 0%, rgba(0, 229, 255, 0) 70%);
+  transform: translateY(-50%);
+  z-index: 5;
+  pointer-events: none;
+  filter: blur(40px);
+}
+
+/* Anchored side panels instead of floating boxes */
+.cockpit-panel-left {
+  background: linear-gradient(90deg, rgba(2, 6, 23, 0.95) 0%, rgba(2, 6, 23, 0.7) 100%);
+  border-right: 1px solid rgba(0, 229, 255, 0.2);
+  box-shadow: inset -10px 0 30px rgba(0, 0, 0, 0.8), 20px 0 50px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(24px) saturate(150%);
+}
+
+.cockpit-panel-right {
+  background: linear-gradient(270deg, rgba(2, 6, 23, 0.95) 0%, rgba(2, 6, 23, 0.7) 100%);
+  border-left: 1px solid rgba(0, 229, 255, 0.2);
+  box-shadow: inset 10px 0 30px rgba(0, 0, 0, 0.8), -20px 0 50px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(24px) saturate(150%);
+}
+
+/* Tiny technical details (greebles) */
+.greeble-grid {
+  background-image: linear-gradient(to right, rgba(0, 255, 163, 0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 255, 163, 0.1) 1px, transparent 1px);
+}
+
+@keyframes aurora {
+  0% {
+    background-position: 50% 50%, 50% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%, 0% 50%;
+  }
+
+  100% {
+    background-position: 50% 50%, 50% 50%;
+  }
+}
+
+.aurora-bg {
+  background-color: #050505;
+  background-image:
+    radial-gradient(ellipse at 100% 0%, rgba(204, 255, 0, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 0% 100%, rgba(255, 0, 255, 0.15) 0%, transparent 50%);
+  animation: aurora 20s ease infinite;
+  background-size: 200% 200%;
+  background-attachment: fixed;
+}
+
+/* 🚨 Danger Glitch & Flash */
+.text-glitch {
+  animation: txt-glitch 0.2s linear infinite alternate;
+}
+
+@keyframes txt-glitch {
+  0% {
+    transform: skew(0deg);
+    text-shadow: -2px 0 #ccff00, 2px 0 #ff00ff;
+  }
+
+  25% {
+    transform: skew(4deg);
+    text-shadow: 2px 0 #ccff00, -2px 0 #ff00ff;
+  }
+
+  50% {
+    transform: skew(-4deg);
+    text-shadow: -2px 0 #ff00ff, 2px 0 #ccff00;
+  }
+
+  75% {
+    transform: skew(2deg);
+    text-shadow: 2px 0 #ff00ff, -2px 0 #ccff00;
+  }
+
+  100% {
+    transform: skew(0deg);
+    text-shadow: -2px 0 #ccff00, 2px 0 #ff00ff;
+  }
+}
+
+.danger-flash {
+  animation: danger-pulse 0.2s infinite alternate;
+  border-color: #ff00ff !important;
+}
+
+@keyframes danger-pulse {
+  from {
+    background-color: rgba(255, 0, 255, 0.1);
+    box-shadow: 0 0 10px rgba(255, 0, 255, 0.3);
+  }
+
+  to {
+    background-color: rgba(255, 0, 255, 0.4);
+    box-shadow: 0 0 40px rgba(255, 0, 255, 0.9);
+  }
+}
+
+/* 🖥️ ELITE TERMINAL SCROLLBAR */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #ccff00;
+}
+
+/* 🌍 ELITE SATELLITE COLOR GRADING */
+/* Google Maps provides the freshest data but it looks "flat" and yellow. */
+/* This CSS aggressively colour-grades the tiles to look like a Military Recon HUD */
+.map-tiles-vibrant {
+  filter: saturate(1.8) contrast(1.15) brightness(0.9) sepia(0.1) hue-rotate(-5deg) !important;
+  transition: filter 0.5s ease;
+}
+
+.map-tiles-cyberpunk {
+  /* Intense Cyan/Blue night-vision style for Cyberpunk theme */
+  filter: sepia(0.4) saturate(2.5) contrast(1.3) brightness(0.7) hue-rotate(170deg) invert(0.1) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════ */
+/* ⚡ PHASE 4: ELITE MICRO-INTERACTIONS                              */
+/* ═══════════════════════════════════════════════════════════════════ */
+
+/* 🔤 CYBERPUNK GLITCH-TEXT HOVER — Buttons scramble text on hover */
+.glitch-hover {
+  position: relative;
+  overflow: hidden;
+}
+
+.glitch-hover::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: inherit;
+  color: #00E5FF;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.2s ease-out;
+  text-shadow: -2px 0 #ff00ff, 2px 0 #ccff00;
+  animation: none;
+}
+
+.glitch-hover:hover::before {
+  clip-path: inset(0 0% 0 0);
+  animation: glitch-flicker 0.2s steps(3) 1;
+}
+
+@keyframes glitch-flicker {
+  0%   { clip-path: inset(20% 0 30% 0); }
+  25%  { clip-path: inset(60% 0 10% 0); }
+  50%  { clip-path: inset(5% 0 70% 0); }
+  75%  { clip-path: inset(40% 0 20% 0); }
+  100% { clip-path: inset(0 0% 0 0); }
+}
+
+/* 🚨 OBSTACLE ALERT RIPPLE — Concentric ring propagation on threat */
+.obstacle-alert-ripple {
+  position: relative;
+}
+
+.obstacle-alert-ripple::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid rgba(255, 0, 60, 0.6);
+  animation: ripple-propagate 1s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ripple-propagate {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+    border-color: rgba(255, 0, 60, 0.6);
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(1.15);
+    opacity: 0;
+    border-color: rgba(255, 0, 60, 0);
+  }
+}
+
+/* 🧲 MAGNETIC RETICLE — Targeting brackets that rotate on lock */
+@keyframes reticle-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.reticle-brackets {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+  animation: reticle-spin 8s linear infinite;
+}
+
+.reticle-bracket {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+}
+
+.reticle-bracket.tl { top: -2px; left: -2px; border-top: 2px solid #ccff00; border-left: 2px solid #ccff00; }
+.reticle-bracket.tr { top: -2px; right: -2px; border-top: 2px solid #ccff00; border-right: 2px solid #ccff00; }
+.reticle-bracket.bl { bottom: -2px; left: -2px; border-bottom: 2px solid #ccff00; border-left: 2px solid #ccff00; }
+.reticle-bracket.br { bottom: -2px; right: -2px; border-bottom: 2px solid #ccff00; border-right: 2px solid #ccff00; }
+
+/* ═══════════════════════════════════════════════════════════════════
+ * 2026 ELITE GLASS — OLED BLACK DESIGN SYSTEM
+ * Volumetric glassmorphism with phosphor green accents
+ * ═══════════════════════════════════════════════════════════════════ */
+
+/* ─── Elite Panel: Award-Winning OLED Glassmorphism ─── */
+.elite-panel {
+  background:
+    /* ─── Inner light refraction (specular highlight) ─── */
+    radial-gradient(ellipse 120% 40% at 30% -10%, rgba(0, 255, 65, 0.04) 0%, transparent 50%),
+    /* ─── Subtle depth gradient ─── */
+    linear-gradient(
+      145deg,
+      rgba(12, 12, 20, 0.80) 0%,
+      rgba(6, 6, 10, 0.92) 50%,
+      rgba(3, 3, 6, 0.97) 100%
+    );
+  backdrop-filter: blur(24px) saturate(200%) brightness(1.02);
+  -webkit-backdrop-filter: blur(24px) saturate(200%) brightness(1.02);
+  border: 1px solid rgba(0, 255, 65, 0.10);
+  border-top-color: rgba(0, 255, 65, 0.22);
+  border-left-color: rgba(0, 255, 65, 0.06);
+  box-shadow:
+    /* ─── Depth shadows ─── */
+    0 0 0 0.5px rgba(0, 0, 0, 0.8),
+    0 2px 4px rgba(0, 0, 0, 0.6),
+    0 8px 24px rgba(0, 0, 0, 0.75),
+    0 16px 48px rgba(0, 0, 0, 0.5),
+    /* ─── Ambient phosphor glow ─── */
+    0 0 40px rgba(0, 255, 65, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 0 40px rgba(0, 255, 65, 0.012);
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+  transition:
+    border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.elite-panel:hover {
+  border-color: rgba(0, 255, 65, 0.28);
+  border-top-color: rgba(0, 255, 65, 0.4);
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.8),
+    0 4px 12px rgba(0, 0, 0, 0.7),
+    0 12px 36px rgba(0, 0, 0, 0.8),
+    0 24px 64px rgba(0, 0, 0, 0.55),
+    0 0 60px rgba(0, 255, 65, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 60px rgba(0, 255, 65, 0.018);
+}
+
+/* Top specular shimmer line */
+.elite-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    transparent 35%,
+    transparent 55%,
+    rgba(0, 255, 65, 0.025) 100%
+  );
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* Phosphor glow top border */
+.elite-panel::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 255, 65, 0.35) 20%,
+    rgba(0, 255, 65, 0.15) 50%,
+    rgba(0, 255, 65, 0.35) 80%,
+    transparent 100%
+  );
+  border-radius: 1px;
+  animation: panel-glow-pulse 4s ease-in-out infinite;
+}
+
+@keyframes panel-glow-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* ─── Threat Panel (danger state) ─── */
+.elite-panel-threat {
+  border-color: rgba(255, 42, 42, 0.3);
+  border-top-color: rgba(255, 42, 42, 0.5);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.7),
+    0 0 30px rgba(255, 42, 42, 0.08),
+    inset 0 0 30px rgba(255, 42, 42, 0.03);
+  animation: threat-border-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes threat-border-pulse {
+  0%, 100% {
+    border-color: rgba(255, 42, 42, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7), 0 0 30px rgba(255, 42, 42, 0.08);
+  }
+  50% {
+    border-color: rgba(255, 42, 42, 0.5);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7), 0 0 50px rgba(255, 42, 42, 0.15);
+  }
+}
+
+/* ─── Elite Typography — Premium Signal Hierarchy ─── */
+.elite-label {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--radar-green);
+  opacity: 0.75;
+  text-shadow: 0 0 12px rgba(0, 255, 65, 0.3);
+}
+
+.elite-label-sm {
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.elite-value {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.elite-value-lg {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--radar-green);
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 20px rgba(0, 255, 65, 0.5), 0 0 40px rgba(0, 255, 65, 0.2);
+}
+
+/* ─── Award-Winning Status Indicators ─── */
+.elite-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--radar-green);
+  box-shadow:
+    0 0 4px var(--radar-green),
+    0 0 8px rgba(0, 255, 65, 0.5),
+    0 0 16px rgba(0, 255, 65, 0.25);
+  animation: status-beacon 2s ease-in-out infinite;
+}
+
+@keyframes status-beacon {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+.elite-status-dot-danger {
+  background: var(--threat-red);
+  box-shadow:
+    0 0 4px var(--threat-red),
+    0 0 8px rgba(255, 42, 42, 0.5),
+    0 0 16px rgba(255, 42, 42, 0.25);
+  animation: status-beacon-danger 1s ease-in-out infinite;
+}
+
+@keyframes status-beacon-danger {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* ─── Elite Corner Brackets ─── */
+.elite-corner-brackets {
+  position: relative;
+}
+
+.elite-corner-brackets::before,
+.elite-corner-brackets::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--radar-green);
+  border-style: solid;
+  opacity: 0.4;
+}
+
+.elite-corner-brackets::before {
+  top: 0;
+  left: 0;
+  border-width: 1px 0 0 1px;
+}
+
+.elite-corner-brackets::after {
+  bottom: 0;
+  right: 0;
+  border-width: 0 1px 1px 0;
+}
+
+/* ─── Premium Signal Lines (thin decorative separators) ─── */
+.elite-signal-line {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 255, 65, 0.15) 20%,
+    rgba(0, 255, 65, 0.25) 50%,
+    rgba(0, 255, 65, 0.15) 80%,
+    transparent
+  );
+  box-shadow: 0 0 8px rgba(0, 255, 65, 0.05);
+}
+
+/* ─── Elite Scrollbar ─── */
+.elite-scrollbar::-webkit-scrollbar {
+  width: 2px;
+}
+.elite-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.elite-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 65, 0.18);
+  border-radius: 2px;
+}
+.elite-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 255, 65, 0.35);
+}
+
+/* ─── Premium Text Selection ─── */
+::selection {
+  background: rgba(0, 255, 65, 0.25);
+  color: #ffffff;
+}
+
+/* ─── Phosphor Green Pulse Animation ─── */
+@keyframes phosphor-pulse {
+  0%, 100% {
+    opacity: 0.7;
+    text-shadow: 0 0 8px var(--radar-green-glow);
+  }
+  50% {
+    opacity: 1;
+    text-shadow: 0 0 15px var(--radar-green), 0 0 30px var(--radar-green-glow);
+  }
+}
+
+.elite-pulse {
+  animation: phosphor-pulse 2s ease-in-out infinite;
+}
+
+/* ─── Entrance cascade stagger classes ─── */
+.elite-hud-panel {
+  opacity: 0;
+  transform: translateY(40px) scale(0.97);
+  filter: blur(4px);
+}
+
+.elite-hud-panel.revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.6s ease-out;
+}
+
+/* ─── Loading skeleton ─── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.elite-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 255, 65, 0.03) 0%,
+    rgba(0, 255, 65, 0.08) 50%,
+    rgba(0, 255, 65, 0.03) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 2px;
+}
+
+/* ─── Threat badge ─── */
+.elite-badge-threat {
+  background: var(--threat-red-subtle);
+  border: 1px solid rgba(255, 42, 42, 0.3);
+  color: var(--threat-red);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  padding: 2px 6px;
+  border-radius: 2px;
+  animation: threat-border-pulse 1.5s ease-in-out infinite;
+}
+
+.elite-badge-ok {
+  background: var(--radar-green-subtle);
+  border: 1px solid rgba(0, 255, 65, 0.2);
+  color: var(--radar-green);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+
+/* ─── Award-Winning Entrance Animation: Cascade Reveal ─── */
+@keyframes cascade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(50px) scale(0.92);
+    filter: blur(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.elite-cascade-in {
+  animation: cascade-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ─── Award-Winning Loading Spinner ─── */
+@keyframes spin-ring {
+  0% { transform: rotate(0deg); opacity: 0.3; }
+  50% { opacity: 1; }
+  100% { transform: rotate(360deg); opacity: 0.3; }
+}
+
+.elite-spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid rgba(0, 255, 65, 0.1);
+  border-top-color: var(--radar-green);
+  border-radius: 50%;
+  animation: spin-ring 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* ─── Premium Noise Texture Overlay ─── */
+.elite-noise {
+  position: relative;
+}
+.elite-noise::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: overlay;
+  border-radius: inherit;
+}
+
+/* ─── OLED Body Background — Award-Winning 2026 Atmospheric Depth ─── */
+body {
+  background-color: var(--space-black);
+  background-image:
+    radial-gradient(ellipse 70% 40% at 50% -10%, rgba(0, 255, 65, 0.04) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 35% at 85% 85%, rgba(0, 229, 255, 0.025) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 30% at 10% 70%, rgba(123, 97, 255, 0.015) 0%, transparent 45%),
+    radial-gradient(ellipse 35% 25% at 90% 20%, rgba(255, 42, 42, 0.02) 0%, transparent 40%),
+    linear-gradient(rgba(0, 255, 65, 0.012) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 65, 0.012) 1px, transparent 1px);
+  background-size: 100vw 100vh, 100vw 100vh, 100vw 100vh, 100vw 100vh, 50px 50px, 50px 50px;
+  background-attachment: fixed;
+}
+
+/* ─── Subtle CRT Scanline Overlay ─── */
+body::after {
+  content: ' ';
+  display: block;
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%,
+    rgba(0, 0, 0, 0.06) 50%
+  );
+  background-size: 100% 4px;
+  z-index: 99999;
+  pointer-events: none;
+  opacity: 0.2;
+}
+
+/* ─── OLED Vignette — subtle ambient depth ─── */
+body::before {
+  content: ' ';
+  display: block;
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 80% 80% at 50% 50%,
+    transparent 45%,
+    rgba(3, 3, 5, 0.15) 75%,
+    rgba(3, 3, 5, 0.35) 100%
+  );
+  z-index: 99998;
+  pointer-events: none;
+}

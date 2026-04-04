@@ -1,0 +1,597 @@
+/* ╔══════════════════════════════════════════════════════════════════════════╗
+   ║  CINEMATIC DRAMATIC LAYER — 2026 OXYGEN CYAN VISUAL SYSTEM            ║
+   ║  Volumetric Lighting • Aurora Nebula • Film Grain • God Rays          ║
+   ║  Chromatic Aberration • Depth of Field • Cinematic Contrast           ║
+   ╚══════════════════════════════════════════════════════════════════════════╝ */
+
+/* ═══════════════════════════════════════════════════
+   1. CINEMATIC ROOT — 2026 Cyan Color Science Tokens
+   ═══════════════════════════════════════════════════ */
+:root {
+  /* Cinematic accent palette — Oxygen Cyan 2026 */
+  --cin-neon-cyan: #00F2FF;
+  --cin-cobalt: #2D5BFF;
+  --cin-sunset-amber: #FFAC00;
+  --cin-deep-violet: #6a0dff;
+  --cin-blood-red: #FF2A4A;
+  --cin-ice-white: #e8f4ff;
+  
+  /* Film-grade depth layers */
+  --cin-void: #02030A;
+  --cin-deep: #05070A;
+  --cin-mid: #080B12;
+  --cin-surface: #0C1018;
+  
+  /* Cinematic timing beziers */
+  --cin-ease-dramatic: cubic-bezier(0.16, 1, 0.3, 1);
+  --cin-ease-breathe: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  --cin-ease-elastic: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ═══════════════════════════════════════════════════
+   2. VOLUMETRIC GOD RAYS — Cyan dramatic light beams
+   ═══════════════════════════════════════════════════ */
+.god-rays {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+  opacity: 0.5;
+  mix-blend-mode: screen;
+}
+
+.god-rays::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  left: 5%;
+  width: 35%;
+  height: 180%;
+  background: linear-gradient(
+    195deg,
+    rgba(0, 242, 255, 0.04) 0%,
+    rgba(0, 242, 255, 0.015) 30%,
+    transparent 60%
+  );
+  transform-origin: top left;
+  animation: godRayLeft 20s var(--cin-ease-breathe) infinite alternate;
+  filter: blur(40px);
+}
+
+.god-rays::after {
+  content: '';
+  position: absolute;
+  top: -30%;
+  right: -5%;
+  width: 40%;
+  height: 160%;
+  background: linear-gradient(
+    -15deg,
+    rgba(45, 91, 255, 0.03) 0%,
+    rgba(45, 91, 255, 0.01) 40%,
+    transparent 70%
+  );
+  transform-origin: top right;
+  animation: godRayRight 25s var(--cin-ease-breathe) infinite alternate;
+  filter: blur(50px);
+}
+
+@keyframes godRayLeft {
+  0%   { transform: rotate(-2deg) scaleY(1);   opacity: 0.6; }
+  50%  { transform: rotate(1deg)  scaleY(1.1); opacity: 1;   }
+  100% { transform: rotate(-1deg) scaleY(0.95); opacity: 0.7; }
+}
+
+@keyframes godRayRight {
+  0%   { transform: rotate(2deg)  scaleX(1);   opacity: 0.4; }
+  50%  { transform: rotate(-1deg) scaleX(1.15); opacity: 0.8; }
+  100% { transform: rotate(1deg)  scaleX(0.9);  opacity: 0.5; }
+}
+
+/* ═══════════════════════════════════════════════════
+   3. AURORA NEBULA — Cyan/Cobalt color-shifting atmosphere
+   ═══════════════════════════════════════════════════ */
+.aurora-nebula {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.aurora-nebula::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -20%;
+  width: 140%;
+  height: 120%;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 30%, rgba(0, 242, 255, 0.025) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 70% at 70% 20%, rgba(45, 91, 255, 0.02) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 60% at 50% 70%, rgba(106, 13, 255, 0.015) 0%, transparent 55%);
+  animation: auroraShift 40s var(--cin-ease-breathe) infinite alternate;
+  filter: blur(80px);
+}
+
+.aurora-nebula::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  right: -10%;
+  width: 80%;
+  height: 80%;
+  background:
+    radial-gradient(ellipse 70% 60% at 60% 50%, rgba(255, 42, 74, 0.01) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 50% at 30% 60%, rgba(0, 242, 255, 0.012) 0%, transparent 45%);
+  animation: auroraShiftSub 35s var(--cin-ease-breathe) infinite alternate-reverse;
+  filter: blur(60px);
+}
+
+@keyframes auroraShift {
+  0%   { transform: translate(0, 0) scale(1);      opacity: 0.6; }
+  33%  { transform: translate(3%, -2%) scale(1.05); opacity: 1;   }
+  66%  { transform: translate(-2%, 3%) scale(0.97); opacity: 0.8; }
+  100% { transform: translate(1%, -1%) scale(1.02); opacity: 0.9; }
+}
+
+@keyframes auroraShiftSub {
+  0%   { transform: translate(0, 0) rotate(0deg);   opacity: 0.4; }
+  50%  { transform: translate(-3%, 2%) rotate(1deg); opacity: 0.7; }
+  100% { transform: translate(2%, -2%) rotate(-1deg); opacity: 0.5; }
+}
+
+/* ═══════════════════════════════════════════════════
+   4. FILM GRAIN — Photorealistic noise texture
+   ═══════════════════════════════════════════════════ */
+.film-grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  animation: grainShift 0.5s steps(4) infinite;
+}
+
+@keyframes grainShift {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-5%, -5%); }
+  50%  { transform: translate(5%, -10%); }
+  75%  { transform: translate(-10%, 5%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ═══════════════════════════════════════════════════
+   5. ANAMORPHIC LENS FLARE — Cyan horizontal streak
+   ═══════════════════════════════════════════════════ */
+.anamorphic-flare {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.anamorphic-flare::before {
+  content: '';
+  position: absolute;
+  top: 48%;
+  left: -20%;
+  width: 140%;
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(0, 242, 255, 0.0) 10%,
+    rgba(0, 242, 255, 0.06) 30%,
+    rgba(0, 242, 255, 0.12) 48%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(0, 242, 255, 0.12) 52%,
+    rgba(0, 242, 255, 0.06) 70%,
+    rgba(0, 242, 255, 0.0) 90%,
+    transparent 100%
+  );
+  filter: blur(1px);
+  animation: flareStreak 18s ease-in-out infinite;
+  opacity: 0;
+}
+
+.anamorphic-flare::after {
+  content: '';
+  position: absolute;
+  top: 48%;
+  left: -20%;
+  width: 140%;
+  height: 30px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(0, 242, 255, 0.0) 20%,
+    rgba(0, 242, 255, 0.015) 45%,
+    rgba(0, 242, 255, 0.025) 50%,
+    rgba(0, 242, 255, 0.015) 55%,
+    rgba(0, 242, 255, 0.0) 80%,
+    transparent 100%
+  );
+  filter: blur(15px);
+  animation: flareStreak 18s ease-in-out infinite;
+  opacity: 0;
+  transform: translateY(-14px);
+}
+
+@keyframes flareStreak {
+  0%, 70%, 100% { opacity: 0; transform: translateX(0); }
+  75%  { opacity: 0; }
+  80%  { opacity: 1;   transform: translateX(3%); }
+  85%  { opacity: 0.6; transform: translateX(-2%); }
+  90%  { opacity: 0; }
+}
+
+/* ═══════════════════════════════════════════════════
+   6. CHROMATIC ABERRATION — Reactive RGB split
+   ═══════════════════════════════════════════════════ */
+.chromatic-aberration {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9997;
+  opacity: 0;
+  animation: chromaticPulse 20s ease-in-out infinite;
+}
+
+.chromatic-aberration::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow:
+    inset 2px 0 20px rgba(255, 42, 74, 0.03),
+    inset -2px 0 20px rgba(0, 242, 255, 0.03);
+}
+
+@keyframes chromaticPulse {
+  0%, 85%, 100% { opacity: 0; }
+  88% { opacity: 1; }
+  90% { opacity: 0.4; }
+  92% { opacity: 0.8; }
+  94% { opacity: 0; }
+}
+
+/* ═══════════════════════════════════════════════════
+   7. CINEMATIC VIGNETTE V2 — Multi-layer depth
+   ═══════════════════════════════════════════════════ */
+.cin-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.cin-vignette::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 80% 75% at 50% 50%,
+    transparent 0%,
+    rgba(2, 3, 10, 0.05) 55%,
+    rgba(2, 3, 10, 0.2) 80%,
+    rgba(2, 3, 10, 0.4) 100%
+  );
+}
+
+.cin-vignette::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(2, 3, 10, 0.25) 0%, transparent 6%),
+    linear-gradient(0deg, rgba(2, 3, 10, 0.2) 0%, transparent 5%);
+}
+
+/* ═══════════════════════════════════════════════════
+   8. NOISE TEXTURE — Subtle tactile surface
+   ═══════════════════════════════════════════════════ */
+.noise-texture {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  background-size: 512px 512px;
+  mix-blend-mode: soft-light;
+}
+
+/* ═══════════════════════════════════════════════════
+   9. VOLUMETRIC SPOTLIGHT — Cyan top-down light cone
+   ═══════════════════════════════════════════════════ */
+.volumetric-spotlight {
+  position: fixed;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50%;
+  height: 70%;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse 100% 100% at 50% 0%,
+    rgba(0, 242, 255, 0.025) 0%,
+    rgba(0, 242, 255, 0.008) 40%,
+    transparent 70%
+  );
+  filter: blur(30px);
+  animation: spotlightBreathe 12s var(--cin-ease-breathe) infinite;
+}
+
+@keyframes spotlightBreathe {
+  0%, 100% { opacity: 0.6; transform: translateX(-50%) scaleX(1); }
+  50%      { opacity: 1;   transform: translateX(-50%) scaleX(1.1); }
+}
+
+/* ═══════════════════════════════════════════════════
+   10. LIGHT LEAK — Amber/Violet film-grade accidental light
+   ═══════════════════════════════════════════════════ */
+.light-leak {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+  mix-blend-mode: screen;
+}
+
+.light-leak::before {
+  content: '';
+  position: absolute;
+  top: 10%;
+  right: -10%;
+  width: 50%;
+  height: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 172, 0, 0.035) 0%,
+    rgba(255, 172, 0, 0.012) 40%,
+    transparent 70%
+  );
+  filter: blur(60px);
+  animation: lightLeakDrift 30s ease-in-out infinite alternate;
+}
+
+.light-leak::after {
+  content: '';
+  position: absolute;
+  bottom: 5%;
+  left: -10%;
+  width: 40%;
+  height: 40%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(106, 13, 255, 0.02) 0%,
+    rgba(106, 13, 255, 0.006) 50%,
+    transparent 70%
+  );
+  filter: blur(50px);
+  animation: lightLeakDrift 25s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes lightLeakDrift {
+  0%   { transform: translate(0, 0) scale(1);   opacity: 0.5; }
+  50%  { transform: translate(5%, -3%) scale(1.1); opacity: 1; }
+  100% { transform: translate(-3%, 2%) scale(0.95); opacity: 0.6; }
+}
+
+/* ═══════════════════════════════════════════════════
+   11. PANEL DEPTH & INTERACTION — Cinematic depth shadows
+   ═══════════════════════════════════════════════════ */
+.cin-depth-shadow {
+  box-shadow:
+    0 0 0 1px rgba(0, 242, 255, 0.06),
+    0 2px 6px rgba(0, 0, 0, 0.3),
+    0 6px 16px rgba(0, 0, 0, 0.2),
+    0 12px 32px rgba(0, 0, 0, 0.12),
+    0 0 40px rgba(0, 242, 255, 0.015),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.cin-interactive {
+  transition:
+    transform 0.5s var(--cin-ease-dramatic),
+    box-shadow 0.5s var(--cin-ease-dramatic),
+    border-color 0.5s ease;
+}
+
+.cin-interactive:hover {
+  transform: translateY(-1px);
+  border-color: rgba(0, 242, 255, 0.15);
+  box-shadow:
+    0 0 0 1px rgba(0, 242, 255, 0.1),
+    0 12px 48px rgba(0, 0, 0, 0.7),
+    0 0 80px rgba(0, 242, 255, 0.04),
+    0 2px 0 rgba(255, 255, 255, 0.025) inset;
+}
+
+/* ═══════════════════════════════════════════════════
+   12. HEADER LIGHT BAR — Sweeping cyan accent
+   ═══════════════════════════════════════════════════ */
+.cin-header-lightbar {
+  position: relative;
+  overflow: hidden;
+}
+
+.cin-header-lightbar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 30%;
+  height: 100%;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(0, 242, 255, 0.04),
+    rgba(0, 242, 255, 0.08),
+    rgba(0, 242, 255, 0.04),
+    transparent
+  );
+  animation: headerLightSweep 8s var(--cin-ease-dramatic) infinite;
+  will-change: transform;
+}
+
+@keyframes headerLightSweep {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(430%); }
+}
+
+/* ═══════════════════════════════════════════════════
+   13. LEFT/RIGHT EDGE LINES — Cyan frame accents
+   ═══════════════════════════════════════════════════ */
+.cin-edge-left {
+  position: fixed;
+  top: 15%;
+  bottom: 15%;
+  left: 0;
+  width: 1px;
+  pointer-events: none;
+  z-index: 50;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    rgba(0, 242, 255, 0.08) 30%,
+    rgba(0, 242, 255, 0.12) 50%,
+    rgba(0, 242, 255, 0.08) 70%,
+    transparent 100%
+  );
+}
+
+.cin-edge-right {
+  position: fixed;
+  top: 15%;
+  bottom: 15%;
+  right: 0;
+  width: 1px;
+  pointer-events: none;
+  z-index: 50;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    rgba(45, 91, 255, 0.06) 30%,
+    rgba(45, 91, 255, 0.08) 50%,
+    rgba(45, 91, 255, 0.06) 70%,
+    transparent 100%
+  );
+}
+
+/* ═══════════════════════════════════════════════════
+   14. BOTTOM BAR — Cinematic status strip
+   ═══════════════════════════════════════════════════ */
+.cin-bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  pointer-events: none;
+  height: 28px;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    rgba(2, 3, 10, 0.15) 60%,
+    rgba(2, 3, 10, 0.3) 100%
+  );
+}
+
+.cin-bottom-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(0, 242, 255, 0.1),
+    rgba(45, 91, 255, 0.06),
+    rgba(0, 242, 255, 0.08),
+    transparent
+  );
+}
+
+/* ═══════════════════════════════════════════════════
+   15. BREATHING BG — Subtle luminance shift
+   ═══════════════════════════════════════════════════ */
+.cin-breathing-bg {
+  animation: bgLuminanceShift 15s var(--cin-ease-breathe) infinite;
+}
+
+@keyframes bgLuminanceShift {
+  0%, 100% { filter: brightness(1); }
+  50%      { filter: brightness(1.04); }
+}
+
+/* ═══════════════════════════════════════════════════
+   16. TRANSITION KEYFRAMES — Dramatic reveals
+   ═══════════════════════════════════════════════════ */
+@keyframes cinFadeUp {
+  from { opacity: 0; transform: translateY(20px) scale(0.98); filter: blur(4px); }
+  to   { opacity: 1; transform: translateY(0) scale(1);       filter: blur(0); }
+}
+
+@keyframes cinFadeIn {
+  from { opacity: 0; filter: blur(6px); }
+  to   { opacity: 1; filter: blur(0); }
+}
+
+.cin-anim-fade-up    { animation: cinFadeUp    1.2s var(--cin-ease-dramatic) both; }
+.cin-anim-fade-in    { animation: cinFadeIn    1s   var(--cin-ease-dramatic) both; }
+
+.cin-delay-1 { animation-delay: 0.1s; }
+.cin-delay-2 { animation-delay: 0.25s; }
+.cin-delay-3 { animation-delay: 0.4s; }
+.cin-delay-4 { animation-delay: 0.6s; }
+.cin-delay-5 { animation-delay: 0.8s; }
+
+/* ═══════════════════════════════════════════════════
+   17. REVEAL FLASH — Entry white flash
+   ═══════════════════════════════════════════════════ */
+.cin-reveal-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  pointer-events: none;
+  background: white;
+  animation: revealFlash 0.6s cubic-bezier(0, 0, 0.2, 1) forwards;
+}
+
+@keyframes revealFlash {
+  0%   { opacity: 0.8; }
+  100% { opacity: 0; }
+}
+
+/* ═══════════════════════════════════════════════════
+   18. HOLOGRAPHIC INTERFERENCE — Subtle data noise
+   ═══════════════════════════════════════════════════ */
+.holo-interference {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.015;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 242, 255, 0.05) 0px,
+    transparent 1px,
+    transparent 3px
+  );
+  animation: holoInterference 0.3s steps(3) infinite;
+}
+
+@keyframes holoInterference {
+  0%   { transform: translateY(0); }
+  33%  { transform: translateY(-1px); }
+  66%  { transform: translateY(1px); }
+  100% { transform: translateY(0); }
+}
