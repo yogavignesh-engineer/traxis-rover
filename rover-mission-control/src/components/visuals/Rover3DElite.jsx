@@ -388,7 +388,7 @@ function TacticalGrid() {
         cellColor="#005577"
         sectionSize={5}
         sectionThickness={1.5}
-        sectionColor="var(--tx-cyan)"
+        sectionColor="#00F2FF"
         fadeDistance={25}
         fadeStrength={2.0}
         infiniteGrid
@@ -625,7 +625,7 @@ const Scene3D = memo(function Scene3D() {
       <TacticalGrid />
 
       {/* Hover Particles */}
-      <Sparkles count={80} scale={15} size={3} speed={0.2} opacity={0.3} color="var(--tx-cyan)" />
+      <Sparkles count={80} scale={15} size={3} speed={0.2} opacity={0.3} color="#00F2FF" />
 
       {/* LiDAR Ghost Map */}
       <GhostMapLiDAR />
