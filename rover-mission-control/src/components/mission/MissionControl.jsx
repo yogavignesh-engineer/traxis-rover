@@ -453,6 +453,14 @@ export default function MissionControl() {
     const [isShaking, setIsShaking] = useState(false);
     const initialLocationSet = useRef(false);
 
+    // ═══ SOCKET REFS (must be at top level, not inside useEffect) ═══
+    const missionActiveRef = useRef(missionActive);
+    const targetsRef = useRef(targets);
+    const userLocationRef = useRef(userLocation);
+    const rthActiveRef = useRef(rthActive);
+    const geofenceRadiusRef = useRef(geofenceRadius);
+    const telemetryRef = useRef(telemetry);
+
     // ═══ ELITE V2 STATE ═══
     const [ghostPreviewTarget, setGhostPreviewTarget] = useState(null);
     const [showGhostPreview, setShowGhostPreview] = useState(false);
@@ -584,14 +592,6 @@ export default function MissionControl() {
 
     // ═══ SOCKET ═══
     useEffect(() => {
-        // Use refs to avoid stale closures in socket handlers
-        const missionActiveRef = useRef(missionActive);
-        const targetsRef = useRef(targets);
-        const userLocationRef = useRef(userLocation);
-        const rthActiveRef = useRef(rthActive);
-        const geofenceRadiusRef = useRef(geofenceRadius);
-        const telemetryRef = useRef(telemetry);
-
         missionActiveRef.current = missionActive;
         targetsRef.current = targets;
         userLocationRef.current = userLocation;
